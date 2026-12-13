@@ -1,0 +1,608 @@
+---
+import { Image } from "astro:assets";
+import { Sparkles, MessageSquare, CheckCheck, Send, Copy } from "lucide-astro";
+import { SERVICES } from "../data/services";
+import { DOCTORS } from "../data/doctors";
+import { CLINIC_CONFIG } from "../data/clinicConfig";
+import ServiceIcon from "./ServiceIcon.astro";
+
+const bookingConfig = {
+  clinicWaNumber: CLINIC_CONFIG.clinicWaNumber,
+  brandName: CLINIC_CONFIG.brandName,
+  services: SERVICES.map((s) => ({
+    id: s.id,
+    name: s.name,
+    price: s.price,
+    duration: s.duration,
+  })),
+  doctors: DOCTORS.map((d) => ({
+    id: d.id,
+    name: d.name,
+    slots: d.slots,
+  })),
+};
+---
+
+<section id="booking-widget-section" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <script
+    type="application/json"
+    id="booking-config-data"
+    set:html={JSON.stringify(bookingConfig)}
+  />
+
+  <div class="max-w-2xl mb-10">
+    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200/70 px-3 py-1 rounded-full">
+      <Sparkles class="w-3.5 h-3.5" />
+      Sistem Reservasi Pintar
+    </span>
+    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-3">
+      Simulasi Biaya &amp; Booking Jadwal Dokter
+    </h2>
+    <p class="text-slate-600 text-sm sm:text-base mt-2">
+      Hitung perkiraan biaya perawatan secara transparan, pilih slot jam yang tersedia, dan hasilkan tiket antrean otomatis ke WhatsApp admin kami.
+    </p>
+  </div>
+
+  <!-- Elevated Split Card -->
+  <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+    <div class="grid lg:grid-cols-12">
+      <!-- LEFT: 3-STEP INTERACTIVE FORM (7 Columns) -->
+      <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-9 border-b lg:border-b-0 lg:border-r border-slate-200/80">
+        <!-- STEP 1: MULTI-SELECT LAYANAN -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-display font-bold text-xs flex items-center justify-center">
+                1
+              </span>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">
+                Pilih Layanan / Tindakan
+              </h3>
+            </div>
+            <button
+              id="btnResetServices"
+              type="button"
+              class="text-xs font-medium text-slate-400 hover:text-teal-700 transition cursor-pointer"
+            >
+              Reset pilihan
+            </button>
+          </div>
+
+          <div id="widgetServicesList" class="grid sm:grid-cols-2 gap-3">
+            {SERVICES.map((srv) => {
+              const isDefaultActive = srv.id === "scaling";
+              return (
+                <button
+                  type="button"
+                  data-service-btn={srv.id}
+                  aria-pressed={isDefaultActive ? "true" : "false"}
+                  class:list={[
+                    "text-left rounded-2xl p-3.5 border transition flex items-start gap-3 cursor-pointer",
+                    isDefaultActive
+                      ? "border-teal-600 bg-teal-50/70 ring-1 ring-teal-600/20"
+                      : "border-slate-200 bg-white hover:border-teal-300",
+                  ]}
+                >
+                  <div
+                    data-service-icon-box
+                    class:list={[
+                      "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition",
+                      isDefaultActive ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-600",
+                    ]}
+                  >
+                    <ServiceIcon name={srv.icon} class="w-4 h-4" />
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="font-display font-bold text-sm text-slate-900 leading-snug">{srv.name}</p>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      {srv.priceLabel} • {srv.duration} mnt
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- STEP 2: DOKTER & SLOT JAM -->
+        <div class="pt-7 border-t border-slate-100">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-display font-bold text-xs flex items-center justify-center">
+              2
+            </span>
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">
+              Pilih Dokter &amp; Slot Jam
+            </h3>
+          </div>
+
+          <!-- Doctor Mini Avatar Selector -->
+          <div id="widgetDoctorsList" class="grid sm:grid-cols-2 gap-3 mb-5">
+            {DOCTORS.map((doc) => {
+              const isDefaultActive = doc.id === "dr-anisa";
+              return (
+                <button
+                  type="button"
+                  data-doctor-btn={doc.id}
+                  aria-pressed={isDefaultActive ? "true" : "false"}
+                  class:list={[
+                    "text-left rounded-2xl p-3 border transition flex items-center gap-3 cursor-pointer",
+                    isDefaultActive
+                      ? "border-teal-600 bg-teal-50/70 ring-1 ring-teal-600/20"
+                      : "border-slate-200 bg-white hover:border-teal-300",
+                  ]}
+                >
+                  <Image
+                    src={doc.photo}
+                    alt={doc.name}
+                    width={88}
+                    height={88}
+                    loading="lazy"
+                    class="w-11 h-11 rounded-xl object-cover object-top shrink-0 bg-slate-200"
+                  />
+                  <div class="min-w-0">
+                    <p class="font-display font-bold text-xs sm:text-sm text-slate-900 truncate">
+                      {doc.name}
+                    </p>
+                    <p class="text-[11px] text-teal-700 font-medium truncate">{doc.specialty}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <!-- Time Slots Pill Buttons -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                Slot Jam Tersedia
+              </span>
+              <span class="text-[11px] text-slate-500 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-teal-600 inline-block"></span> Tersedia
+                <span class="w-2 h-2 rounded-full bg-slate-300 inline-block ml-2"></span> Penuh
+              </span>
+            </div>
+            <div id="widgetTimeSlots" class="flex flex-wrap gap-2">
+              {DOCTORS[0].slots.map((slot) =>
+                !slot.available ? (
+                  <button
+                    type="button"
+                    disabled
+                    class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-200/70 text-slate-400 line-through cursor-not-allowed"
+                  >
+                    {slot.time} Penuh
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-slot-btn={slot.time}
+                    class:list={[
+                      "px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer",
+                      slot.time === "10:00"
+                        ? "bg-teal-600 text-white border-teal-600 shadow-sm"
+                        : "bg-white text-slate-700 border-slate-300 hover:border-teal-500",
+                    ]}
+                  >
+                    {slot.time} WIB
+                  </button>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: DATA PASIEN -->
+        <div class="pt-7 border-t border-slate-100">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-display font-bold text-xs flex items-center justify-center">
+              3
+            </span>
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">
+              Data Singkat Pasien
+            </h3>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inputNama" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Nama Lengkap Pasien
+              </label>
+              <input
+                id="inputNama"
+                type="text"
+                placeholder="Contoh: Raka Pratama"
+                class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 transition"
+              />
+            </div>
+            <div>
+              <label for="inputWa" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Nomor WhatsApp Aktif
+              </label>
+              <input
+                id="inputWa"
+                type="tel"
+                placeholder="Contoh: 081234567890"
+                class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 transition"
+              />
+            </div>
+            <div>
+              <label for="inputTanggal" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Tanggal Kunjungan
+              </label>
+              <input
+                id="inputTanggal"
+                type="date"
+                class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 transition"
+              />
+            </div>
+            <div>
+              <label for="inputCatatan" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Catatan Keluhan (Opsional)
+              </label>
+              <input
+                id="inputCatatan"
+                type="text"
+                placeholder="Misal: Gigi kanan bawah ngilu"
+                class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 transition"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: STICKY LIVE SUMMARY & WHATSAPP TICKET PREVIEW (5 Columns) -->
+      <div class="lg:col-span-5 bg-slate-900 text-white p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
+        <div class="space-y-6">
+          <!-- Ticket Header -->
+          <div class="flex items-center justify-between pb-5 border-b border-slate-800">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-teal-400">
+                Live Ticket Preview
+              </p>
+              <h4 class="font-display font-bold text-lg text-white mt-0.5">Ringkasan Reservasi</h4>
+            </div>
+            <div
+              id="ticketCodeBadge"
+              class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 font-mono text-sm font-bold text-teal-300"
+            >
+              #KLN-849
+            </div>
+          </div>
+
+          <!-- Real-time Totals -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4">
+              <p class="text-[11px] text-slate-400">Estimasi Biaya</p>
+              <p id="ticketTotalCost" class="font-display font-extrabold text-xl sm:text-2xl text-teal-400 mt-1">
+                Rp 350.000
+              </p>
+            </div>
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4">
+              <p class="text-[11px] text-slate-400">Estimasi Durasi</p>
+              <p id="ticketTotalDuration" class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1">
+                45 Menit
+              </p>
+            </div>
+          </div>
+
+          <!-- Realistic WhatsApp Message Bubble Preview -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-slate-400 flex items-center gap-1.5">
+                <MessageSquare class="w-3.5 h-3.5 text-teal-400" />
+                Format Pesan WhatsApp Admin
+              </span>
+              <span class="text-[11px] text-slate-500">Otomatis Terformat</span>
+            </div>
+            <div class="bg-[#0B141A] border border-slate-800 rounded-2xl p-4">
+              <div class="bg-[#005C4B] text-[#E9EDEF] rounded-xl rounded-tr-none p-3.5 text-xs leading-relaxed shadow-sm">
+                <pre id="waBubblePreview" class="whitespace-pre-wrap font-sans"></pre>
+                <div class="text-[10px] text-teal-200/70 text-right mt-2 flex items-center justify-end gap-1">
+                  <span>Baru saja</span>
+                  <CheckCheck class="w-3.5 h-3.5 text-sky-300" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-7 space-y-3">
+          <a
+            id="btnSendWhatsApp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-display font-bold text-sm sm:text-base py-4 px-5 rounded-2xl shadow-lg shadow-teal-500/20 transition flex items-center justify-center gap-2.5"
+          >
+            <Send class="w-4 h-4" />
+            <span>Kirim Tiket Booking ke WhatsApp</span>
+          </a>
+
+          <button
+            id="btnCopyTicket"
+            type="button"
+            class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm py-3 px-4 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Copy class="w-4 h-4 text-teal-400" />
+            <span id="copyBtnLabel">Salin Teks Tiket Booking</span>
+          </button>
+
+          <p class="text-[11px] text-slate-400 text-center">
+            Tanpa biaya booking di muka. Pembayaran dilakukan di klinik setelah tindakan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface BookingService {
+    id: string;
+    name: string;
+    price: number;
+    duration: number;
+  }
+
+  interface BookingDoctor {
+    id: string;
+    name: string;
+    slots: { time: string; available: boolean }[];
+  }
+
+  interface BookingConfig {
+    clinicWaNumber: string;
+    brandName: string;
+    services: BookingService[];
+    doctors: BookingDoctor[];
+  }
+
+  function initBookingWidget() {
+    const configEl = document.getElementById("booking-config-data");
+    if (!configEl?.textContent) return;
+
+    const config: BookingConfig = JSON.parse(configEl.textContent);
+
+    const state = {
+      selectedServices: ["scaling"],
+      selectedDoctorId: "dr-anisa",
+      selectedSlot: "10:00",
+      bookingCode: "#KLN-" + Math.floor(100 + Math.random() * 900),
+    };
+
+    // Read URL query params (?service=...&doctor=...)
+    const params = new URLSearchParams(window.location.search);
+    const paramService = params.get("service");
+    if (paramService && config.services.some((s) => s.id === paramService)) {
+      state.selectedServices = [paramService];
+    }
+
+    const paramDoctor = params.get("doctor");
+    if (paramDoctor) {
+      const matchedDoc = config.doctors.find((d) => d.id === paramDoctor);
+      if (matchedDoc) {
+        state.selectedDoctorId = matchedDoc.id;
+        const firstAvail = matchedDoc.slots.find((s) => s.available);
+        if (firstAvail) state.selectedSlot = firstAvail.time;
+      }
+    }
+
+    const formatRp = (amount: number) => "Rp " + amount.toLocaleString("id-ID");
+
+    const inputNama = document.getElementById("inputNama") as HTMLInputElement | null;
+    const inputWa = document.getElementById("inputWa") as HTMLInputElement | null;
+    const inputTanggal = document.getElementById("inputTanggal") as HTMLInputElement | null;
+    const inputCatatan = document.getElementById("inputCatatan") as HTMLInputElement | null;
+
+    // Init date input to tomorrow
+    if (inputTanggal) {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      inputTanggal.value = tomorrow.toISOString().split("T")[0];
+      inputTanggal.min = new Date().toISOString().split("T")[0];
+    }
+
+    function syncServiceButtons() {
+      document.querySelectorAll<HTMLButtonElement>("[data-service-btn]").forEach((btn) => {
+        const id = btn.dataset.serviceBtn || "";
+        const active = state.selectedServices.includes(id);
+        btn.setAttribute("aria-pressed", String(active));
+
+        btn.classList.toggle("border-teal-600", active);
+        btn.classList.toggle("bg-teal-50/70", active);
+        btn.classList.toggle("ring-1", active);
+        btn.classList.toggle("ring-teal-600/20", active);
+        btn.classList.toggle("border-slate-200", !active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("hover:border-teal-300", !active);
+
+        const iconBox = btn.querySelector("[data-service-icon-box]");
+        if (iconBox) {
+          iconBox.classList.toggle("bg-teal-600", active);
+          iconBox.classList.toggle("text-white", active);
+          iconBox.classList.toggle("bg-slate-100", !active);
+          iconBox.classList.toggle("text-slate-600", !active);
+        }
+      });
+    }
+
+    function syncDoctorButtons() {
+      document.querySelectorAll<HTMLButtonElement>("[data-doctor-btn]").forEach((btn) => {
+        const id = btn.dataset.doctorBtn || "";
+        const active = state.selectedDoctorId === id;
+        btn.setAttribute("aria-pressed", String(active));
+
+        btn.classList.toggle("border-teal-600", active);
+        btn.classList.toggle("bg-teal-50/70", active);
+        btn.classList.toggle("ring-1", active);
+        btn.classList.toggle("ring-teal-600/20", active);
+        btn.classList.toggle("border-slate-200", !active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("hover:border-teal-300", !active);
+      });
+    }
+
+    function renderTimeSlots() {
+      const container = document.getElementById("widgetTimeSlots");
+      if (!container) return;
+      const doc = config.doctors.find((d) => d.id === state.selectedDoctorId) || config.doctors[0];
+      container.innerHTML = "";
+
+      doc.slots.forEach((slot) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        if (!slot.available) {
+          btn.disabled = true;
+          btn.className =
+            "px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-200/70 text-slate-400 line-through cursor-not-allowed";
+          btn.textContent = `${slot.time} Penuh`;
+        } else {
+          const active = state.selectedSlot === slot.time;
+          btn.className = active
+            ? "px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-teal-600 text-white border-teal-600 shadow-sm"
+            : "px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-teal-500";
+          btn.textContent = `${slot.time} WIB`;
+          btn.addEventListener("click", () => {
+            state.selectedSlot = slot.time;
+            renderTimeSlots();
+            updateLiveTicket();
+          });
+        }
+        container.appendChild(btn);
+      });
+    }
+
+    function buildWhatsAppMessage() {
+      const selected = config.services.filter((s) => state.selectedServices.includes(s.id));
+      const totalCost = selected.reduce((sum, s) => sum + s.price, 0);
+      const doc = config.doctors.find((d) => d.id === state.selectedDoctorId) || config.doctors[0];
+
+      const nama = inputNama?.value.trim() || "[Nama Pasien]";
+      const wa = inputWa?.value.trim() || "[Nomor WA]";
+      const catatan = inputCatatan?.value.trim() || "-";
+      const tglVal = inputTanggal?.value;
+      const tglText = tglVal
+        ? new Date(tglVal).toLocaleDateString("id-ID", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })
+        : "Besok";
+
+      return `Halo Admin ${config.brandName}, saya ingin konfirmasi reservasi:
+
+*Kode Booking:* ${state.bookingCode}
+*Nama Pasien:* ${nama}
+*No. WA:* ${wa}
+*Layanan:* ${selected.map((s) => s.name).join(", ")}
+*Estimasi Biaya:* ${formatRp(totalCost)}
+*Dokter:* ${doc.name}
+*Jadwal:* ${tglText}, pukul ${state.selectedSlot} WIB
+*Catatan:* ${catatan}
+
+Mohon konfirmasi ketersediaan slotnya. Terima kasih.`;
+    }
+
+    function updateLiveTicket() {
+      const selected = config.services.filter((s) => state.selectedServices.includes(s.id));
+      const totalCost = selected.reduce((sum, s) => sum + s.price, 0);
+      const totalDur = selected.reduce((sum, s) => sum + s.duration, 0);
+
+      const badgeEl = document.getElementById("ticketCodeBadge");
+      const costEl = document.getElementById("ticketTotalCost");
+      const durEl = document.getElementById("ticketTotalDuration");
+      const bubbleEl = document.getElementById("waBubblePreview");
+      const sendBtn = document.getElementById("btnSendWhatsApp") as HTMLAnchorElement | null;
+
+      if (badgeEl) badgeEl.textContent = state.bookingCode;
+      if (costEl) costEl.textContent = formatRp(totalCost);
+      if (durEl) durEl.textContent = `${totalDur} Menit`;
+
+      const msg = buildWhatsAppMessage();
+      if (bubbleEl) bubbleEl.textContent = msg;
+      if (sendBtn) {
+        sendBtn.href = `https://wa.me/${config.clinicWaNumber}?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    // Bind service buttons
+    document.querySelectorAll<HTMLButtonElement>("[data-service-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.serviceBtn;
+        if (!id) return;
+        if (state.selectedServices.includes(id)) {
+          if (state.selectedServices.length > 1) {
+            state.selectedServices = state.selectedServices.filter((x) => x !== id);
+          }
+        } else {
+          state.selectedServices.push(id);
+        }
+        syncServiceButtons();
+        updateLiveTicket();
+      });
+    });
+
+    // Reset services
+    document.getElementById("btnResetServices")?.addEventListener("click", () => {
+      state.selectedServices = ["scaling"];
+      syncServiceButtons();
+      updateLiveTicket();
+    });
+
+    // Bind doctor buttons
+    document.querySelectorAll<HTMLButtonElement>("[data-doctor-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const docId = btn.dataset.doctorBtn;
+        if (!docId) return;
+        state.selectedDoctorId = docId;
+        const doc = config.doctors.find((d) => d.id === docId);
+        const firstAvail = doc?.slots.find((s) => s.available);
+        if (firstAvail) state.selectedSlot = firstAvail.time;
+        syncDoctorButtons();
+        renderTimeSlots();
+        updateLiveTicket();
+      });
+    });
+
+    // Bind patient inputs
+    inputNama?.addEventListener("input", updateLiveTicket);
+    inputWa?.addEventListener("input", updateLiveTicket);
+    inputTanggal?.addEventListener("change", updateLiveTicket);
+    inputCatatan?.addEventListener("input", updateLiveTicket);
+
+    // Copy button
+    document.getElementById("btnCopyTicket")?.addEventListener("click", async () => {
+      const msg = buildWhatsAppMessage();
+      const lbl = document.getElementById("copyBtnLabel");
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(msg);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (lbl) {
+          lbl.textContent = "Tiket Berhasil Disalin!";
+          setTimeout(() => {
+            lbl.textContent = "Salin Teks Tiket Booking";
+          }, 2200);
+        }
+      } catch {
+        // Ignore clipboard errors gracefully
+      }
+    });
+
+    // Initial render sync
+    syncServiceButtons();
+    syncDoctorButtons();
+    renderTimeSlots();
+    updateLiveTicket();
+  }
+
+  initBookingWidget();
+</script>

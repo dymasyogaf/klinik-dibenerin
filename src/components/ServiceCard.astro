@@ -1,0 +1,69 @@
+---
+import type { ClinicService } from "../data/services";
+import ServiceIcon from "./ServiceIcon.astro";
+
+interface Props {
+  service: ClinicService;
+  variant?: "compact" | "catalog";
+}
+
+const { service, variant = "compact" } = Astro.props;
+const bookingHref = `/?service=${service.id}#booking-widget-section`;
+---
+
+{variant === "compact" ? (
+  <div class="bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-teal-300 rounded-2xl p-6 transition hover:shadow-lg hover:shadow-slate-200/50 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between mb-4">
+        <div class="w-11 h-11 rounded-xl bg-teal-50 border border-teal-100 text-teal-700 flex items-center justify-center">
+          <ServiceIcon name={service.icon} class="w-5 h-5" />
+        </div>
+        <span class="text-xs font-medium text-slate-500 bg-white border border-slate-200 px-2.5 py-1 rounded-full">
+          ± {service.duration} Menit
+        </span>
+      </div>
+      <h3 class="font-display font-bold text-lg text-slate-900">{service.name}</h3>
+      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">{service.desc}</p>
+    </div>
+    <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+      <div>
+        <span class="block text-[11px] text-slate-400">Estimasi Biaya</span>
+        <span class="font-display font-bold text-teal-700 text-base">{service.priceLabel}</span>
+      </div>
+      <a
+        href={bookingHref}
+        class="text-xs font-semibold bg-white hover:bg-teal-600 text-teal-800 hover:text-white border border-teal-200 hover:border-teal-600 px-3.5 py-2 rounded-xl transition"
+      >
+        Pilih di Booking
+      </a>
+    </div>
+  </div>
+) : (
+  <div
+    data-category={service.category}
+    class="service-catalog-card bg-white border border-slate-200/90 rounded-2xl p-6 flex flex-col justify-between shadow-sm"
+  >
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
+          {service.category}
+        </span>
+        <span class="text-xs text-slate-500">Durasi ± {service.duration} menit</span>
+      </div>
+      <h3 class="font-display font-bold text-xl text-slate-900">{service.name}</h3>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">{service.desc}</p>
+    </div>
+    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+      <div>
+        <span class="block text-[11px] text-slate-400">Tarif Transparan</span>
+        <span class="font-display font-extrabold text-teal-700 text-lg">{service.priceLabel}</span>
+      </div>
+      <a
+        href={bookingHref}
+        class="bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition"
+      >
+        Tambahkan ke Estimasi
+      </a>
+    </div>
+  </div>
+)}

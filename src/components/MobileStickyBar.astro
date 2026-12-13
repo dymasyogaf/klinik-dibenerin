@@ -1,0 +1,20 @@
+---
+import { Calculator, CalendarCheck } from "lucide-astro";
+---
+
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 z-40 flex items-center gap-2.5 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+  <a
+    href="/#booking-widget-section"
+    class="flex-1 bg-teal-50 border border-teal-200 text-teal-800 font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5"
+  >
+    <Calculator class="w-4 h-4" />
+    <span>Cek Biaya</span>
+  </a>
+  <a
+    href="/#booking-widget-section"
+    class="flex-[1.4] bg-teal-600 text-white font-semibold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-teal-700/20"
+  >
+    <CalendarCheck class="w-4 h-4" />
+    <span>Booking WA</span>
+  </a>
+</div>

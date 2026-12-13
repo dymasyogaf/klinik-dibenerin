@@ -1,0 +1,108 @@
+---
+import { Image } from "astro:assets";
+import { ShieldCheck, Camera, ScanLine, CreditCard } from "lucide-astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CLINIC_CONFIG } from "../data/clinicConfig";
+import clinicReceptionImg from "../assets/images/clinic-reception.jpg";
+import clinicTreatmentImg from "../assets/images/clinic-treatment.jpg";
+
+const pillars = [
+  {
+    icon: "shield",
+    title: "Autoclave Class-B",
+    desc: "Sterilisasi uap bertekanan standar Eropa untuk memastikan seluruh instrumen 100% steril.",
+  },
+  {
+    icon: "camera",
+    title: "Intraoral Camera HD",
+    desc: "Pasien dapat melihat langsung kondisi gigi di layar monitor sebelum & sesudah perawatan.",
+  },
+  {
+    icon: "scan",
+    title: "Digital X-Ray",
+    desc: "Rontgen gigi digital beradiasi rendah untuk diagnosis akurat dalam hitungan detik.",
+  },
+  {
+    icon: "card",
+    title: "Asuransi & Cicilan 0%",
+    desc: "Menerima QRIS, Debit, Kartu Kredit cicilan 0%, serta klaim asuransi rekanan resmi.",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Tentang Klinik & Legalitas — Sentosa Dental Care"
+  description="Profil Sentosa Dental Care Yogyakarta: izin operasional resmi, standar sterilisasi Autoclave Class-B, peralatan digital modern, dan rekanan asuransi."
+>
+  <main class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-center mb-14">
+      <div class="lg:col-span-6 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">
+          Tentang {CLINIC_CONFIG.brandName}
+        </span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
+          Standar Klinik Gigi Modern yang Mengutamakan Kenyamanan &amp; Sterilisasi
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Berdiri sejak 2019 di Sleman, Yogyakarta, {CLINIC_CONFIG.brandName} dirancang untuk menghilangkan kecemasan pasien saat berkunjung ke dokter gigi. Kami menggabungkan keahlian dokter spesialis, ruang tindakan berstandar rumah sakit, dan sistem reservasi digital tanpa antre.
+        </p>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 text-sm">
+          <div class="flex justify-between gap-4 pb-2.5 border-b border-slate-100">
+            <span class="text-slate-500">Izin Operasional Resmi</span>
+            <span class="font-semibold text-slate-900 font-mono text-xs sm:text-sm text-right">
+              {CLINIC_CONFIG.legal.operationalPermit}
+            </span>
+          </div>
+          <div class="flex justify-between gap-4 pb-2.5 border-b border-slate-100">
+            <span class="text-slate-500">Penanggung Jawab Medis</span>
+            <span class="font-semibold text-slate-900 text-right">
+              {CLINIC_CONFIG.legal.medicalDirector}
+            </span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-slate-500">Rekanan Asuransi</span>
+            <span class="font-semibold text-teal-700 text-right">
+              {CLINIC_CONFIG.legal.insurancePartners}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+        <div class="rounded-3xl overflow-hidden shadow-lg aspect-[4/4.5] bg-slate-200">
+          <Image
+            src={clinicReceptionImg}
+            alt="Interior Resepsionis Klinik"
+            loading="eager"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="rounded-3xl overflow-hidden shadow-lg aspect-[4/4.5] bg-slate-200 mt-8">
+          <Image
+            src={clinicTreatmentImg}
+            alt="Ruang Tindakan Steril"
+            loading="eager"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Sterilization & Technology Pillars -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {pillars.map((pillar) => (
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4">
+            {pillar.icon === "shield" && <ShieldCheck class="w-5 h-5" />}
+            {pillar.icon === "camera" && <Camera class="w-5 h-5" />}
+            {pillar.icon === "scan" && <ScanLine class="w-5 h-5" />}
+            {pillar.icon === "card" && <CreditCard class="w-5 h-5" />}
+          </div>
+          <h2 class="font-display font-bold text-base text-slate-900">{pillar.title}</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5">{pillar.desc}</p>
+        </div>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

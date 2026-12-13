@@ -1,0 +1,147 @@
+---
+import { Image } from "astro:assets";
+import {
+  Calculator,
+  CalendarClock,
+  Star,
+  Stethoscope,
+  ShieldCheck,
+  Award,
+  BadgeCheck,
+} from "lucide-astro";
+import heroDoctorImg from "../assets/images/dr-clara.jpg";
+import { CLINIC_CONFIG } from "../data/clinicConfig";
+---
+
+<section class="hero-mesh pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-slate-200/70 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Dynamic Live Operational Status Pill -->
+        <div class="inline-flex items-center gap-2.5 bg-white border border-teal-200/80 shadow-sm px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-700">
+          <span class="relative flex h-2.5 w-2.5 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-500"></span>
+          </span>
+          <span id="liveStatusText">Klinik Buka • Praktik Pagi 09.00–14.00 • Estimasi Antre ~15 Menit</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-slate-900 leading-[1.12]">
+          Perawatan Gigi Nyaman <span class="text-teal-700">Tanpa Antre Lama.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+          Pilih layanan, lihat estimasi biaya transparan sejak awal, dan amankan slot jadwal dokter gigi spesialis dalam 30 detik—langsung terkonfirmasi via WhatsApp.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+          <a
+            href="#booking-widget-section"
+            class="inline-flex items-center justify-center gap-2.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-base px-7 py-4 rounded-2xl shadow-lg shadow-teal-700/20 transition"
+          >
+            <Calculator class="w-5 h-5" />
+            <span>Booking &amp; Cek Biaya</span>
+          </a>
+          <a
+            href="/dokter"
+            class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-base px-7 py-4 rounded-2xl transition"
+          >
+            <CalendarClock class="w-5 h-5 text-teal-700" />
+            <span>Lihat Jadwal Dokter</span>
+          </a>
+        </div>
+
+        <!-- 3-Stat Trust Strip -->
+        <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-slate-200/80 max-w-xl">
+          <div class="flex items-start gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 shrink-0">
+              <Star class="w-4 h-4 fill-teal-600 text-teal-600" />
+            </div>
+            <div>
+              <p class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">
+                {CLINIC_CONFIG.rating.score}
+              </p>
+              <p class="text-xs text-slate-500 mt-0.5">Google Maps</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 shrink-0">
+              <Stethoscope class="w-4 h-4" />
+            </div>
+            <div>
+              <p class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">4 Dokter</p>
+              <p class="text-xs text-slate-500 mt-0.5">Spesialis &amp; Umum</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 shrink-0">
+              <ShieldCheck class="w-4 h-4" />
+            </div>
+            <div>
+              <p class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">Autoclave</p>
+              <p class="text-xs text-slate-500 mt-0.5">Steril Class-B</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Photorealistic Doctor Portrait + Floating Frosted-Glass Trust Cards -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-teal-100 to-slate-200 aspect-[4/4.6] shadow-2xl shadow-slate-900/10 border border-white">
+          <Image
+            src={heroDoctorImg}
+            alt="Dokter Gigi Sentosa Dental Care"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-full object-cover object-top"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Floating Glass Card 1: Verified Google Maps Rating -->
+        <div class="absolute -left-3 sm:-left-6 top-6 sm:top-10 bg-white/90 backdrop-blur-md border border-white/80 shadow-xl shadow-slate-900/10 rounded-2xl p-3.5 flex items-center gap-3 max-w-[220px]">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-amber-500 shrink-0">
+            <Award class="w-5 h-5" />
+          </div>
+          <div>
+            <p class="font-display font-bold text-slate-900 text-sm leading-tight">
+              {CLINIC_CONFIG.rating.countLabel}
+            </p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Rating 4.9 Google Maps</p>
+          </div>
+        </div>
+
+        <!-- Floating Glass Card 2: Verified SIP & Live Queue -->
+        <div class="absolute -right-2 sm:-right-5 bottom-5 sm:bottom-8 bg-white/92 backdrop-blur-md border border-white/80 shadow-xl shadow-slate-900/10 rounded-2xl p-3.5 flex items-center gap-3 max-w-[250px]">
+          <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+            <BadgeCheck class="w-5 h-5" />
+          </div>
+          <div>
+            <p class="font-display font-bold text-slate-900 text-xs sm:text-sm leading-tight">
+              Dokter Berizin Resmi SIP
+            </p>
+            <p class="text-[11px] text-teal-700 font-medium mt-0.5">Estimasi antre saat ini ~15 mnt</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function updateLiveStatus() {
+    const hour = new Date().getHours();
+    const el = document.getElementById("liveStatusText");
+    if (!el) return;
+    if (hour >= 9 && hour < 14) {
+      el.textContent = "Klinik Buka • Praktik Pagi 09.00–14.00 • Estimasi Antre ~15 Menit";
+    } else if (hour >= 14 && hour < 21) {
+      el.textContent = "Klinik Buka • Praktik Sore/Malam 14.00–21.00 • Slot Tersedia";
+    } else {
+      el.textContent = "Klinik Tutup • Pendaftaran Online & Estimasi Biaya Buka 24 Jam";
+    }
+  }
+  updateLiveStatus();
+</script>

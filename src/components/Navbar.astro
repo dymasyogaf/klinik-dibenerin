@@ -1,0 +1,146 @@
+---
+import { CalendarCheck, ChevronRight, Menu, X } from "lucide-astro";
+import { CLINIC_CONFIG } from "../data/clinicConfig";
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = "/" } = Astro.props;
+
+const normalizePath = (p: string) => {
+  if (p === "/") return "/";
+  return p.replace(/\/+$/, "");
+};
+
+const activePath = normalizePath(currentPath);
+
+const navLinks = [
+  { href: "/", label: "Beranda", mobileLabel: "Beranda & Smart Booking" },
+  { href: "/layanan", label: "Layanan & Biaya", mobileLabel: "Layanan & Transparansi Biaya" },
+  { href: "/dokter", label: "Dokter & Jadwal", mobileLabel: "Dokter & Jadwal Praktik" },
+  { href: "/edukasi", label: "Edukasi", mobileLabel: "Edukasi Pasien (SEO)" },
+  { href: "/tentang", label: "Tentang Klinik", mobileLabel: "Tentang Klinik & Legalitas" },
+];
+---
+
+<header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-11 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <!-- Bespoke Luxury Geometric SVG Logo: Sentosa Dental Care -->
+    <a href="/" class="flex items-center gap-3 text-left focus:outline-none group">
+      <svg
+        class="w-10 h-10 shrink-0 shadow-sm rounded-xl transition-transform duration-200 group-hover:scale-[1.03]"
+        viewBox="0 0 44 44"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label={`Logo ${CLINIC_CONFIG.brandName}`}
+      >
+        <rect width="44" height="44" rx="12" fill="url(#sentosaNavLogoGrad)" />
+        <path
+          d="M14.5 14.2C14.5 11.8 16.6 10.2 19.1 10.6C20.6 10.8 21.4 11.4 22 11.4C22.6 11.4 23.4 10.8 24.9 10.6C27.4 10.2 29.5 11.8 29.5 14.2C29.5 19.2 27.6 25.1 26.2 31.2C25.8 32.8 24.4 33.6 23.4 32.5C22.7 31.7 22.5 29.4 22 29.4C21.5 29.4 21.3 31.7 20.6 32.5C19.6 33.6 18.2 32.8 17.8 31.2C16.4 25.1 14.5 19.2 14.5 14.2Z"
+          fill="white"
+          fill-opacity="0.96"
+        />
+        <path
+          d="M22 15.8V22.2M18.8 19H25.2"
+          stroke="#0F766E"
+          stroke-width="2.1"
+          stroke-linecap="round"
+        />
+        <defs>
+          <linearGradient id="sentosaNavLogoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0D9488" />
+            <stop offset="1" stop-color="#0F766E" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="leading-none">
+        <span class="block font-display font-extrabold text-[17px] text-slate-900 tracking-tight">
+          {CLINIC_CONFIG.brandShortName}
+        </span>
+        <span class="block text-[10.5px] font-semibold text-teal-700 uppercase tracking-[0.16em] mt-1">
+          {CLINIC_CONFIG.brandSubName}
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+      {navLinks.map((item) => {
+        const isActive = activePath === item.href;
+        return (
+          <a
+            href={item.href}
+            aria-current={isActive ? "page" : undefined}
+            class:list={["nav-item hover:text-teal-700 transition", { active: isActive }]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-2.5">
+      <a
+        href="/#booking-widget-section"
+        class="hidden sm:inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm shadow-teal-700/20 transition"
+      >
+        <CalendarCheck class="w-4 h-4" />
+        <span>Booking Cepat</span>
+      </a>
+      <button
+        id="mobileMenuToggleBtn"
+        type="button"
+        aria-label="Buka Navigasi"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+      >
+        <Menu id="iconMenuOpen" class="w-5 h-5" />
+        <X id="iconMenuClose" class="w-5 h-5 hidden" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div
+    id="mobileDrawer"
+    class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-xl"
+  >
+    {navLinks.map((item) => {
+      const isActive = activePath === item.href;
+      return (
+        <a
+          href={item.href}
+          aria-current={isActive ? "page" : undefined}
+          class:list={[
+            "mnav-item w-full text-left px-4 py-3 rounded-xl text-sm flex items-center justify-between transition",
+            isActive
+              ? "font-semibold bg-teal-50 text-teal-800"
+              : "font-medium text-slate-700 hover:bg-slate-50",
+          ]}
+        >
+          <span>{item.mobileLabel}</span>
+          <ChevronRight class:list={["w-4 h-4", isActive ? "text-teal-600" : "text-slate-400"]} />
+        </a>
+      );
+    })}
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById("mobileMenuToggleBtn");
+  const drawer = document.getElementById("mobileDrawer");
+  const iconOpen = document.getElementById("iconMenuOpen");
+  const iconClose = document.getElementById("iconMenuClose");
+
+  toggleBtn?.addEventListener("click", () => {
+    if (!drawer) return;
+    const isHidden = drawer.classList.contains("hidden");
+    drawer.classList.toggle("hidden");
+    iconOpen?.classList.toggle("hidden", isHidden);
+    iconClose?.classList.toggle("hidden", !isHidden);
+    toggleBtn.setAttribute("aria-expanded", String(isHidden));
+  });
+</script>

@@ -1,0 +1,73 @@
+---
+import { Image } from "astro:assets";
+import type { ClinicDoctor } from "../data/doctors";
+
+interface Props {
+  doctor: ClinicDoctor;
+  variant?: "compact" | "detailed";
+}
+
+const { doctor, variant = "compact" } = Astro.props;
+const bookingHref = `/?doctor=${doctor.id}#booking-widget-section`;
+---
+
+{variant === "compact" ? (
+  <div class="bg-white border border-slate-200/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg hover:shadow-slate-200/60 transition flex flex-col justify-between group">
+    <div>
+      <div class="aspect-[4/4.2] bg-slate-100 overflow-hidden relative">
+        <Image
+          src={doctor.photo}
+          alt={doctor.name}
+          loading="lazy"
+          class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300"
+        />
+        <span class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm text-teal-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-sm">
+          {doctor.todayHours}
+        </span>
+      </div>
+      <div class="p-5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+          {doctor.specialty}
+        </span>
+        <h3 class="font-display font-bold text-base text-slate-900 mt-1">{doctor.name}</h3>
+        <p class="text-xs font-mono text-slate-500 mt-1.5">{doctor.sip}</p>
+      </div>
+    </div>
+    <div class="px-5 pb-5">
+      <a
+        href={bookingHref}
+        class="block text-center w-full bg-slate-50 hover:bg-teal-600 text-slate-800 hover:text-white border border-slate-200 hover:border-teal-600 font-semibold text-xs py-2.5 rounded-xl transition"
+      >
+        Pilih Dokter
+      </a>
+    </div>
+  </div>
+) : (
+  <div class="bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start shadow-sm">
+    <Image
+      src={doctor.photo}
+      alt={doctor.name}
+      loading="lazy"
+      class="w-full sm:w-32 h-52 sm:h-36 rounded-2xl object-cover object-top shrink-0 bg-slate-100"
+    />
+    <div class="flex-1 space-y-2">
+      <span class="inline-block text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-md">
+        {doctor.specialty}
+      </span>
+      <h3 class="font-display font-bold text-lg text-slate-900">{doctor.name}</h3>
+      <div class="text-xs text-slate-600 space-y-1 pt-1">
+        <p class="font-mono text-slate-700">{doctor.sip}</p>
+        <p>Almamater: {doctor.edu}</p>
+        <p class="text-teal-700 font-medium">{doctor.todayHours}</p>
+      </div>
+      <div class="pt-2">
+        <a
+          href={bookingHref}
+          class="inline-block bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition"
+        >
+          Booking Dokter Ini
+        </a>
+      </div>
+    </div>
+  </div>
+)}

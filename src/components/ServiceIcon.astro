@@ -1,0 +1,25 @@
+---
+import {
+  Stethoscope,
+  Sparkles,
+  ShieldPlus,
+  Sun,
+  Smile,
+  Activity,
+} from "lucide-astro";
+import type { ServiceIcon as ServiceIconType } from "../data/services";
+
+interface Props {
+  name: ServiceIconType;
+  class?: string;
+}
+
+const { name, class: className = "w-5 h-5" } = Astro.props;
+---
+
+{name === "stethoscope" && <Stethoscope class={className} />}
+{name === "sparkles" && <Sparkles class={className} />}
+{name === "shield-plus" && <ShieldPlus class={className} />}
+{name === "sun" && <Sun class={className} />}
+{name === "smile" && <Smile class={className} />}
+{name === "activity" && <Activity class={className} />}

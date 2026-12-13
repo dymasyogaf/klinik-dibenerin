@@ -1,0 +1,98 @@
+---
+import { MapPin, ExternalLink, Star, CheckCircle2 } from "lucide-astro";
+import { CLINIC_CONFIG } from "../data/clinicConfig";
+
+const reviews = [
+  {
+    initials: "AW",
+    avatarBg: "bg-teal-700",
+    name: "Aditya Wibowo",
+    timeAgo: "2 minggu lalu",
+    quote:
+      "Sistem booking lewat webnya sangat membantu. Datang sesuai jam slot, langsung masuk ruang perawatan tanpa antre. drg. Budi menjelaskan kondisi tambalan dengan sangat sabar dan detail.",
+    treatment: "Tambal Estetik & Scaling",
+  },
+  {
+    initials: "NS",
+    avatarBg: "bg-slate-800",
+    name: "Nadia Sekar",
+    timeAgo: "1 bulan lalu",
+    quote:
+      "Kontrol behel rutin bersama drg. Anisa sudah berjalan 8 bulan dan progresnya rapi sekali. Kliniknya bersih, modern, dan biayanya benar-benar transparan sesuai estimasi awal.",
+    treatment: "Perawatan Ortodonti (Behel)",
+  },
+  {
+    initials: "FH",
+    avatarBg: "bg-teal-600",
+    name: "Fajar Hidayat",
+    timeAgo: "3 minggu lalu",
+    quote:
+      "Awalnya takut operasi gigi bungsu, tapi drg. Clara sangat tenang dan prosedurnya minim rasa sakit. Parkir luas dan admin WhatsApp sangat responsif mengingatkan jadwal kontrol.",
+    treatment: "Bedah Gigi Bungsu",
+  },
+];
+---
+
+<section class="py-14 sm:py-20 bg-white border-y border-slate-200/70">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 mb-3">
+          <MapPin class="w-3.5 h-3.5 text-teal-600" />
+          <span>Terverifikasi Google Maps</span>
+          <span class="text-slate-300">|</span>
+          <span class="text-amber-500 font-bold">{CLINIC_CONFIG.rating.score}</span>
+          <span class="text-slate-500">{CLINIC_CONFIG.rating.fullCountLabel}</span>
+        </div>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+          Kepercayaan Pasien di Yogyakarta
+        </h2>
+      </div>
+      <a
+        href={CLINIC_CONFIG.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 px-4 py-2.5 rounded-xl transition self-start md:self-auto"
+      >
+        <span>Baca Semua Ulasan di Maps</span>
+        <ExternalLink class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {reviews.map((rev) => (
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class:list={["w-10 h-10 rounded-full text-white font-display font-bold text-sm flex items-center justify-center", rev.avatarBg]}>
+                  {rev.initials}
+                </div>
+                <div>
+                  <p class="font-display font-bold text-sm text-slate-900">{rev.name}</p>
+                  <p class="text-xs text-slate-500">{rev.timeAgo}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber-400" aria-label="Rating 5 bintang">
+                <Star class="w-3.5 h-3.5 fill-amber-400" />
+                <Star class="w-3.5 h-3.5 fill-amber-400" />
+                <Star class="w-3.5 h-3.5 fill-amber-400" />
+                <Star class="w-3.5 h-3.5 fill-amber-400" />
+                <Star class="w-3.5 h-3.5 fill-amber-400" />
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              "{rev.quote}"
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/80">
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">
+              <CheckCircle2 class="w-3.5 h-3.5" />
+              {rev.treatment}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

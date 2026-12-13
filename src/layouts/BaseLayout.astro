@@ -1,0 +1,70 @@
+---
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/plus-jakarta-sans/500.css";
+import "@fontsource/plus-jakarta-sans/600.css";
+import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/plus-jakarta-sans/800.css";
+import "../styles/global.css";
+
+import AgencyTopBar from "../components/AgencyTopBar.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import MobileStickyBar from "../components/MobileStickyBar.astro";
+import { CLINIC_CONFIG } from "../data/clinicConfig";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+}
+
+const {
+  title = "Sentosa Dental Care — Live Demo Sistem Web & Reservasi oleh dibenerin.com",
+  description = "Lihat simulasi biaya perawatan transparan, jadwal dokter real-time, dan sistem booking otomatis ke WhatsApp untuk klinik gigi modern.",
+  ogTitle = "Sentosa Dental Care — Demo Sistem Web & Reservasi Klinik oleh dibenerin.com",
+  ogDescription = "Lihat simulasi biaya perawatan transparan, jadwal dokter real-time, dan sistem booking otomatis ke WhatsApp.",
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, CLINIC_CONFIG.siteUrl).toString();
+const ogImageUrl = `${CLINIC_CONFIG.siteUrl}/og-image.jpg`;
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / WhatsApp Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="id_ID" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+  </head>
+  <body class="pb-20 md:pb-0 selection:bg-teal-100 selection:text-teal-900">
+    <AgencyTopBar />
+    <Navbar currentPath={Astro.url.pathname} />
+
+    <slot />
+
+    <Footer />
+    <MobileStickyBar />
+  </body>
+</html>
