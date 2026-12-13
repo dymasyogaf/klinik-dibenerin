@@ -1,13 +1,14 @@
 export const CLINIC_CONFIG = {
+  isDemoMode: true,
   brandName: "Sentosa Dental Care",
   brandShortName: "Sentosa",
   brandSubName: "Dental Care",
   agencyName: "dibenerin.com",
   agencyUrl: "https://dibenerin.com",
   siteUrl: "https://klinik.dibenerin.com",
-  clinicWaNumber: "6281234567890", // Ganti dengan nomor WA admin klinik asli
-  agencyWaNumber: "6281234567890", // Nomor WA resmi dibenerin.com
-  waDisplay: "0812-3456-7890",
+  clinicWaNumber: "6289661209500",
+  agencyWaNumber: "6289661209500",
+  waDisplay: "+62 896-6120-9500",
   address: "Jl. Kaliurang KM 7,5 No. 48, Condongcatur, Kec. Depok, Sleman, DIY 55281",
   shortAddress: "Jl. Kaliurang KM 7,5 No. 48, Sleman, Yogyakarta 55281",
   phoneDisplay: "(0274) 884-2910",

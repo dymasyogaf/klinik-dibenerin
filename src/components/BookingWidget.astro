@@ -137,6 +137,7 @@ const bookingConfig = {
                     width={88}
                     height={88}
                     loading="lazy"
+                    decoding="async"
                     class="w-11 h-11 rounded-xl object-cover object-top shrink-0 bg-slate-200"
                   />
                   <div class="min-w-0">
@@ -446,7 +447,7 @@ const bookingConfig = {
       const container = document.getElementById("widgetTimeSlots");
       if (!container) return;
       const doc = config.doctors.find((d) => d.id === state.selectedDoctorId) || config.doctors[0];
-      container.innerHTML = "";
+      container.replaceChildren();
 
       doc.slots.forEach((slot) => {
         const btn = document.createElement("button");
@@ -576,16 +577,8 @@ Mohon konfirmasi ketersediaan slotnya. Terima kasih.`;
       const msg = buildWhatsAppMessage();
       const lbl = document.getElementById("copyBtnLabel");
       try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(msg);
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = msg;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard API is unavailable");
+        await navigator.clipboard.writeText(msg);
         if (lbl) {
           lbl.textContent = "Tiket Berhasil Disalin!";
           setTimeout(() => {
@@ -593,7 +586,7 @@ Mohon konfirmasi ketersediaan slotnya. Terima kasih.`;
           }, 2200);
         }
       } catch {
-        // Ignore clipboard errors gracefully
+        if (lbl) lbl.textContent = "Tidak dapat menyalin tiket";
       }
     });
 

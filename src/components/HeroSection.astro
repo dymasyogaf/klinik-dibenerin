@@ -92,9 +92,10 @@ import { CLINIC_CONFIG } from "../data/clinicConfig";
         <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-teal-100 to-slate-200 aspect-[4/4.6] shadow-2xl shadow-slate-900/10 border border-white">
           <Image
             src={heroDoctorImg}
-            alt="Dokter Gigi Sentosa Dental Care"
+            alt={`Dokter Gigi ${CLINIC_CONFIG.brandName}`}
             loading="eager"
             fetchpriority="high"
+            decoding="async"
             class="w-full h-full object-cover object-top"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent"></div>

@@ -5,6 +5,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import articleScalingImg from "../assets/images/article-scaling.jpg";
 import articleBehelImg from "../assets/images/article-behel.jpg";
 import clinicTreatmentImg from "../assets/images/clinic-treatment.jpg";
+import { CLINIC_CONFIG } from "../data/clinicConfig";
 
 const faqs = [
   {
@@ -21,7 +22,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Edukasi Kesehatan Gigi & FAQ — Sentosa Dental Care"
+  title={`Edukasi Kesehatan Gigi & FAQ — ${CLINIC_CONFIG.brandName}`}
   description="Artikel edukasi medis tentang perawatan scaling karang gigi, ortodonti behel, dan bleaching gigi yang ditinjau oleh dokter gigi spesialis."
 >
   <main class="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -32,6 +33,7 @@ const faqs = [
           src={articleScalingImg}
           alt="Prosedur Scaling Karang Gigi Modern"
           loading="eager"
+          decoding="async"
           class="w-full h-full object-cover"
         />
       </div>
@@ -63,7 +65,7 @@ const faqs = [
             Bagaimana Teknologi Ultrasonic Scaler Bekerja?
           </h2>
           <p>
-            Di <strong>Sentosa Dental Care</strong>, pembersihan karang gigi menggunakan alat{" "}
+            Di <strong>{CLINIC_CONFIG.brandName}</strong>, pembersihan karang gigi menggunakan alat{" "}
             <em>Ultrasonic Scaler</em> modern yang menghasilkan getaran mikro berfrekuensi tinggi disertai semprotan air steril. Getaran ini hanya memecah endapan karang gigi yang mengeras tanpa mengikis permukaan asli gigi Anda.
           </p>
 
@@ -121,6 +123,7 @@ const faqs = [
             src={articleBehelImg}
             alt="Perawatan Behel"
             loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover"
           />
         </div>
@@ -140,6 +143,7 @@ const faqs = [
             src={clinicTreatmentImg}
             alt="Bleaching Gigi"
             loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover"
           />
         </div>

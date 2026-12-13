@@ -3,11 +3,12 @@ import { ShieldCheck, Sparkles, Receipt } from "lucide-astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 import { SERVICES, SERVICE_CATEGORIES } from "../data/services";
+import { CLINIC_CONFIG } from "../data/clinicConfig";
 ---
 
 <BaseLayout
-  title="Layanan & Transparansi Biaya — Sentosa Dental Care"
-  description="Daftar lengkap layanan perawatan gigi di Sentosa Dental Care lengkap dengan estimasi tarif transparan dan durasi tindakan."
+  title={`Layanan & Transparansi Biaya — ${CLINIC_CONFIG.brandName}`}
+  description={`Daftar lengkap layanan perawatan gigi di ${CLINIC_CONFIG.brandName} lengkap dengan estimasi tarif transparan dan durasi tindakan.`}
 >
   <main class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="max-w-3xl mb-10">

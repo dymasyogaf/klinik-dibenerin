@@ -17,19 +17,19 @@ import { CLINIC_CONFIG } from "../data/clinicConfig";
 interface Props {
   title?: string;
   description?: string;
-  ogTitle?: string;
-  ogDescription?: string;
 }
 
 const {
-  title = "Sentosa Dental Care — Live Demo Sistem Web & Reservasi oleh dibenerin.com",
+  title = `${CLINIC_CONFIG.brandName} — Live Demo Sistem Web & Reservasi oleh ${CLINIC_CONFIG.agencyName}`,
   description = "Lihat simulasi biaya perawatan transparan, jadwal dokter real-time, dan sistem booking otomatis ke WhatsApp untuk klinik gigi modern.",
-  ogTitle = "Sentosa Dental Care — Demo Sistem Web & Reservasi Klinik oleh dibenerin.com",
-  ogDescription = "Lihat simulasi biaya perawatan transparan, jadwal dokter real-time, dan sistem booking otomatis ke WhatsApp.",
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, CLINIC_CONFIG.siteUrl).toString();
 const ogImageUrl = `${CLINIC_CONFIG.siteUrl}/og-image.jpg`;
+const robotsDirective = CLINIC_CONFIG.isDemoMode ? "noindex, nofollow" : "index, follow";
+const ogTitle = `${CLINIC_CONFIG.brandName} \u2014 Sistem Web & Reservasi Klinik`;
+const ogDescription = "Simulasi biaya perawatan transparan, jadwal dokter real-time, dan booking otomatis terintegrasi WhatsApp.";
+const ogSiteName = `${CLINIC_CONFIG.agencyName} \u2014 Live Demo Sistem Klinik`;
 ---
 
 <!doctype html>
@@ -39,12 +39,14 @@ const ogImageUrl = `${CLINIC_CONFIG.siteUrl}/og-image.jpg`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robotsDirective} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph / WhatsApp Link Preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={ogSiteName} />
+    <meta property="og:url" content={Astro.url.href} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:image" content={ogImageUrl} />

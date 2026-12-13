@@ -3,11 +3,12 @@ import { Clock } from "lucide-astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import DoctorCard from "../components/DoctorCard.astro";
 import { DOCTORS } from "../data/doctors";
+import { CLINIC_CONFIG } from "../data/clinicConfig";
 ---
 
 <BaseLayout
-  title="Dokter & Jadwal Praktik Mingguan — Sentosa Dental Care"
-  description="Profil lengkap dokter gigi umum dan spesialis di Sentosa Dental Care beserta nomor SIP resmi dan matriks jadwal praktik mingguan."
+  title={`Dokter & Jadwal Praktik Mingguan — ${CLINIC_CONFIG.brandName}`}
+  description={`Profil lengkap dokter gigi umum dan spesialis di ${CLINIC_CONFIG.brandName} beserta nomor SIP resmi dan matriks jadwal praktik mingguan.`}
 >
   <main class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="max-w-3xl mb-10">

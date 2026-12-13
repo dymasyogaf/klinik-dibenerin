@@ -19,6 +19,7 @@ const bookingHref = `/?doctor=${doctor.id}#booking-widget-section`;
           src={doctor.photo}
           alt={doctor.name}
           loading="lazy"
+          decoding="async"
           class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300"
         />
         <span class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm text-teal-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-sm">
@@ -48,6 +49,7 @@ const bookingHref = `/?doctor=${doctor.id}#booking-widget-section`;
       src={doctor.photo}
       alt={doctor.name}
       loading="lazy"
+      decoding="async"
       class="w-full sm:w-32 h-52 sm:h-36 rounded-2xl object-cover object-top shrink-0 bg-slate-100"
     />
     <div class="flex-1 space-y-2">

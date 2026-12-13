@@ -13,7 +13,7 @@ import {
 import { CLINIC_CONFIG } from "../data/clinicConfig";
 
 const agencyConsultMsg = encodeURIComponent(
-  "Halo dibenerin.com, saya pemilik klinik dan ingin konsultasi pembuatan sistem web seperti demo Sentosa Dental."
+  `Halo ${CLINIC_CONFIG.agencyName}, saya pemilik klinik dan ingin konsultasi pembuatan sistem web seperti demo ${CLINIC_CONFIG.brandName}.`
 );
 const agencyConsultHref = `https://wa.me/${CLINIC_CONFIG.agencyWaNumber}?text=${agencyConsultMsg}`;
 const clinicWaHref = `https://wa.me/${CLINIC_CONFIG.clinicWaNumber}`;
@@ -149,7 +149,7 @@ const footerLinks = [
               href={CLINIC_CONFIG.agencyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Website dibenerin.com"
+              aria-label={`Website ${CLINIC_CONFIG.agencyName}`}
               class="w-9 h-9 rounded-full bg-slate-800 hover:bg-teal-600 text-slate-300 hover:text-white flex items-center justify-center transition"
             >
               <Globe class="w-4 h-4" />
@@ -230,7 +230,10 @@ const footerLinks = [
         >
           <span>Sistem &amp; Desain oleh</span>
           <strong class="font-display text-white">
-            dibenerin<span class="text-teal-400">.com</span>
+            {CLINIC_CONFIG.agencyName.replace(/\.com$/, "")}
+            {CLINIC_CONFIG.agencyName.endsWith(".com") && (
+              <span class="text-teal-400">.com</span>
+            )}
           </strong>
         </a>
       </div>
