@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { Sparkles, MessageSquare, CheckCheck, Send, Copy } from "lucide-astro";
+import { Sparkles, MessageSquare, Check, CheckCheck, Send, Copy } from "lucide-astro";
 import { SERVICES } from "../data/services";
 import { DOCTORS } from "../data/doctors";
 import { CLINIC_CONFIG } from "../data/clinicConfig";
@@ -50,22 +50,13 @@ const bookingConfig = {
       <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-9 border-b lg:border-b-0 lg:border-r border-slate-200/80">
         <!-- STEP 1: MULTI-SELECT LAYANAN -->
         <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center gap-3">
+          <div class="mb-4 flex items-center gap-3">
               <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-display font-bold text-xs flex items-center justify-center">
                 1
               </span>
               <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">
                 Pilih Layanan / Tindakan
               </h3>
-            </div>
-            <button
-              id="btnResetServices"
-              type="button"
-              class="text-xs font-medium text-slate-400 hover:text-teal-700 transition cursor-pointer"
-            >
-              Reset pilihan
-            </button>
           </div>
 
           <div id="widgetServicesList" class="grid sm:grid-cols-2 gap-3">
@@ -77,7 +68,7 @@ const bookingConfig = {
                   data-service-btn={srv.id}
                   aria-pressed={isDefaultActive ? "true" : "false"}
                   class:list={[
-                    "text-left rounded-2xl p-3.5 border transition flex items-start gap-3 cursor-pointer",
+                    "min-h-16 text-left rounded-2xl p-3.5 border transition flex items-start gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2",
                     isDefaultActive
                       ? "border-teal-600 bg-teal-50/70 ring-1 ring-teal-600/20"
                       : "border-slate-200 bg-white hover:border-teal-300",
@@ -98,6 +89,18 @@ const bookingConfig = {
                       {srv.priceLabel} • {srv.duration} mnt
                     </p>
                   </div>
+                  <span
+                    data-service-check
+                    aria-hidden="true"
+                    class:list={[
+                      "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition",
+                      isDefaultActive
+                        ? "border-teal-600 bg-teal-600 text-white"
+                        : "border-slate-300 bg-white text-transparent",
+                    ]}
+                  >
+                    <Check class="w-3.5 h-3.5" strokeWidth={3} />
+                  </span>
                 </button>
               );
             })}
@@ -125,7 +128,7 @@ const bookingConfig = {
                   data-doctor-btn={doc.id}
                   aria-pressed={isDefaultActive ? "true" : "false"}
                   class:list={[
-                    "text-left rounded-2xl p-3 border transition flex items-center gap-3 cursor-pointer",
+                    "min-h-16 text-left rounded-2xl p-3 border transition flex items-center gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2",
                     isDefaultActive
                       ? "border-teal-600 bg-teal-50/70 ring-1 ring-teal-600/20"
                       : "border-slate-200 bg-white hover:border-teal-300",
@@ -140,35 +143,47 @@ const bookingConfig = {
                     decoding="async"
                     class="w-11 h-11 rounded-xl object-cover object-top shrink-0 bg-slate-200"
                   />
-                  <div class="min-w-0">
+                  <div class="min-w-0 flex-1">
                     <p class="font-display font-bold text-xs sm:text-sm text-slate-900 truncate">
                       {doc.name}
                     </p>
                     <p class="text-[11px] text-teal-700 font-medium truncate">{doc.specialty}</p>
                   </div>
+                  <span
+                    data-doctor-check
+                    aria-hidden="true"
+                    class:list={[
+                      "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition",
+                      isDefaultActive
+                        ? "border-teal-600 bg-teal-600 text-white"
+                        : "border-slate-300 bg-white text-transparent",
+                    ]}
+                  >
+                    <Check class="w-3.5 h-3.5" strokeWidth={3} />
+                  </span>
                 </button>
               );
             })}
           </div>
 
           <!-- Time Slots Pill Buttons -->
-          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-3">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between mb-4">
               <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 Slot Jam Tersedia
               </span>
-              <span class="text-[11px] text-slate-500 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-teal-600 inline-block"></span> Tersedia
-                <span class="w-2 h-2 rounded-full bg-slate-300 inline-block ml-2"></span> Penuh
+              <span class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-teal-600"></span>Tersedia</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Penuh</span>
               </span>
             </div>
-            <div id="widgetTimeSlots" class="flex flex-wrap gap-2">
+            <div id="widgetTimeSlots" class="grid grid-cols-2 gap-2.5">
               {DOCTORS[0].slots.map((slot) =>
                 !slot.available ? (
                   <button
                     type="button"
                     disabled
-                    class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-200/70 text-slate-400 line-through cursor-not-allowed"
+                    class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-medium text-slate-400 cursor-not-allowed"
                   >
                     {slot.time} Penuh
                   </button>
@@ -176,11 +191,12 @@ const bookingConfig = {
                   <button
                     type="button"
                     data-slot-btn={slot.time}
+                    aria-pressed={slot.time === "10:00" ? "true" : "false"}
                     class:list={[
-                      "px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer",
+                      "inline-flex min-h-11 w-full items-center justify-center rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/40",
                       slot.time === "10:00"
                         ? "bg-teal-600 text-white border-teal-600 shadow-sm"
-                        : "bg-white text-slate-700 border-slate-300 hover:border-teal-500",
+                        : "bg-white text-slate-700 border-slate-200 hover:border-teal-500 hover:bg-teal-50/60",
                     ]}
                   >
                     {slot.time} WIB
@@ -270,14 +286,14 @@ const bookingConfig = {
           </div>
 
           <!-- Real-time Totals -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4 sm:p-4">
               <p class="text-[11px] text-slate-400">Estimasi Biaya</p>
-              <p id="ticketTotalCost" class="font-display font-extrabold text-xl sm:text-2xl text-teal-400 mt-1">
+              <p id="ticketTotalCost" class="font-display font-extrabold text-xl sm:text-2xl text-teal-400 mt-1 whitespace-nowrap">
                 Rp 350.000
               </p>
             </div>
-            <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4">
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4 sm:p-4">
               <p class="text-[11px] text-slate-400">Estimasi Durasi</p>
               <p id="ticketTotalDuration" class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1">
                 45 Menit
@@ -288,7 +304,7 @@ const bookingConfig = {
           <!-- Realistic WhatsApp Message Bubble Preview -->
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-medium text-slate-400 flex items-center gap-1.5">
+            <span class="text-xs font-medium text-slate-200 flex items-center gap-1.5">
                 <MessageSquare class="w-3.5 h-3.5 text-teal-400" />
                 Format Pesan WhatsApp Admin
               </span>
@@ -297,9 +313,9 @@ const bookingConfig = {
             <div class="bg-[#0B141A] border border-slate-800 rounded-2xl p-4">
               <div class="bg-[#005C4B] text-[#E9EDEF] rounded-xl rounded-tr-none p-3.5 text-xs leading-relaxed shadow-sm">
                 <pre id="waBubblePreview" class="whitespace-pre-wrap font-sans"></pre>
-                <div class="text-[10px] text-teal-200/70 text-right mt-2 flex items-center justify-end gap-1">
+                <div class="mt-2 flex items-center justify-end gap-1 text-right text-[10px] text-teal-200/70">
                   <span>Baru saja</span>
-                  <CheckCheck class="w-3.5 h-3.5 text-sky-300" />
+                  <CheckCheck class="h-3.5 w-3.5 text-sky-300" />
                 </div>
               </div>
             </div>
@@ -313,7 +329,7 @@ const bookingConfig = {
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-display font-bold text-sm sm:text-base py-4 px-5 rounded-2xl shadow-lg shadow-teal-500/20 transition flex items-center justify-center gap-2.5"
+            class="w-full min-h-12 bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-sm sm:text-base py-4 px-5 rounded-xl transition flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
           >
             <Send class="w-4 h-4" />
             <span>Kirim Tiket Booking ke WhatsApp</span>
@@ -322,7 +338,7 @@ const bookingConfig = {
           <button
             id="btnCopyTicket"
             type="button"
-            class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm py-3 px-4 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2 cursor-pointer"
+            class="w-full min-h-11 bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs sm:text-sm py-3 px-4 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
           >
             <Copy class="w-4 h-4 text-teal-400" />
             <span id="copyBtnLabel">Salin Teks Tiket Booking</span>
@@ -424,6 +440,16 @@ const bookingConfig = {
           iconBox.classList.toggle("bg-slate-100", !active);
           iconBox.classList.toggle("text-slate-600", !active);
         }
+
+        const check = btn.querySelector<HTMLElement>("[data-service-check]");
+        if (check) {
+          check.classList.toggle("border-teal-600", active);
+          check.classList.toggle("bg-teal-600", active);
+          check.classList.toggle("text-white", active);
+          check.classList.toggle("border-slate-300", !active);
+          check.classList.toggle("bg-white", !active);
+          check.classList.toggle("text-transparent", !active);
+        }
       });
     }
 
@@ -440,6 +466,16 @@ const bookingConfig = {
         btn.classList.toggle("border-slate-200", !active);
         btn.classList.toggle("bg-white", !active);
         btn.classList.toggle("hover:border-teal-300", !active);
+
+        const check = btn.querySelector<HTMLElement>("[data-doctor-check]");
+        if (check) {
+          check.classList.toggle("border-teal-600", active);
+          check.classList.toggle("bg-teal-600", active);
+          check.classList.toggle("text-white", active);
+          check.classList.toggle("border-slate-300", !active);
+          check.classList.toggle("bg-white", !active);
+          check.classList.toggle("text-transparent", !active);
+        }
       });
     }
 
@@ -455,13 +491,14 @@ const bookingConfig = {
         if (!slot.available) {
           btn.disabled = true;
           btn.className =
-            "px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-200/70 text-slate-400 line-through cursor-not-allowed";
+            "inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-medium text-slate-400 cursor-not-allowed";
           btn.textContent = `${slot.time} Penuh`;
         } else {
           const active = state.selectedSlot === slot.time;
+          btn.setAttribute("aria-pressed", String(active));
           btn.className = active
-            ? "px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-teal-600 text-white border-teal-600 shadow-sm"
-            : "px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-teal-500";
+            ? "inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-teal-600 bg-teal-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/40"
+            : "inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-teal-500 hover:bg-teal-50/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/40";
           btn.textContent = `${slot.time} WIB`;
           btn.addEventListener("click", () => {
             state.selectedSlot = slot.time;
@@ -542,13 +579,6 @@ Mohon konfirmasi ketersediaan slotnya. Terima kasih.`;
         syncServiceButtons();
         updateLiveTicket();
       });
-    });
-
-    // Reset services
-    document.getElementById("btnResetServices")?.addEventListener("click", () => {
-      state.selectedServices = ["scaling"];
-      syncServiceButtons();
-      updateLiveTicket();
     });
 
     // Bind doctor buttons

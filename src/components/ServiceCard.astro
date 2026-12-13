@@ -53,14 +53,14 @@ const bookingHref = `/?service=${service.id}#booking-widget-section`;
       <h3 class="font-display font-bold text-xl text-slate-900">{service.name}</h3>
       <p class="text-sm text-slate-600 mt-2 leading-relaxed">{service.desc}</p>
     </div>
-    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-      <div>
+    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+      <div class="min-w-0">
         <span class="block text-[11px] text-slate-400">Tarif Transparan</span>
         <span class="font-display font-extrabold text-teal-700 text-lg">{service.priceLabel}</span>
       </div>
       <a
         href={bookingHref}
-        class="bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition"
+        class="inline-flex min-h-11 w-32 shrink-0 items-center justify-center rounded-xl bg-teal-600 px-3 py-2.5 text-center text-xs font-semibold leading-tight text-white transition hover:bg-teal-700 sm:w-auto sm:px-4 sm:text-sm"
       >
         Tambahkan ke Estimasi
       </a>

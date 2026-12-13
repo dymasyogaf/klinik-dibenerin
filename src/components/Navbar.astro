@@ -16,11 +16,11 @@ const normalizePath = (p: string) => {
 const activePath = normalizePath(currentPath);
 
 const navLinks = [
-  { href: "/", label: "Beranda", mobileLabel: "Beranda & Smart Booking" },
-  { href: "/layanan", label: "Layanan & Biaya", mobileLabel: "Layanan & Transparansi Biaya" },
-  { href: "/dokter", label: "Dokter & Jadwal", mobileLabel: "Dokter & Jadwal Praktik" },
-  { href: "/edukasi", label: "Edukasi", mobileLabel: "Edukasi Pasien (SEO)" },
-  { href: "/tentang", label: "Tentang Klinik", mobileLabel: "Tentang Klinik & Legalitas" },
+  { href: "/", label: "Beranda" },
+  { href: "/layanan", label: "Layanan & Biaya" },
+  { href: "/dokter", label: "Dokter & Jadwal" },
+  { href: "/edukasi", label: "Edukasi" },
+  { href: "/tentang", label: "Tentang Klinik" },
 ];
 ---
 
@@ -121,7 +121,7 @@ const navLinks = [
               : "font-medium text-slate-700 hover:bg-slate-50",
           ]}
         >
-          <span>{item.mobileLabel}</span>
+          <span>{item.label}</span>
           <ChevronRight class:list={["w-4 h-4", isActive ? "text-teal-600" : "text-slate-400"]} />
         </a>
       );

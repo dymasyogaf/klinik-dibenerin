@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, MapPin, Phone, Clock, Navigation } from "lucide-astro";
+import { ArrowRight, MapPin, Phone, Clock } from "lucide-astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroSection from "../components/HeroSection.astro";
 import BookingWidget from "../components/BookingWidget.astro";
@@ -118,26 +118,33 @@ import { CLINIC_CONFIG } from "../data/clinicConfig";
           </div>
 
           <div class="mt-8">
-            <a
-              href={CLINIC_CONFIG.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full bg-white hover:bg-teal-50 text-teal-900 font-display font-bold text-sm py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 shadow-sm"
-            >
-              <Navigation class="w-4 h-4" />
-              <span>Buka di Google Maps</span>
+            <a href={CLINIC_CONFIG.mapsUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 border-t border-teal-700/80 pt-4 text-sm font-semibold text-teal-100 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-800">
+              Buka di Google Maps
+              <ArrowRight class="h-4 w-4" />
             </a>
           </div>
         </div>
 
-        <!-- Right Interactive Embedded Map -->
-        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-slate-200 shadow-sm min-h-[320px] bg-slate-100">
+        <!-- Peta lokasi -->
+        <div class="lg:col-span-7 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100">
           <iframe
-            title={`Peta Lokasi ${CLINIC_CONFIG.brandName} Sleman Yogyakarta`}
-            src={CLINIC_CONFIG.mapEmbedUrl}
+            title="Peta Titik Nol Kilometer Yogyakarta"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=110.3590%2C-7.8060%2C110.3700%2C-7.7970&layer=mapnik&marker=-7.80140%2C110.36476"
             loading="lazy"
-            class="w-full h-full min-h-[320px] border-0"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="block h-[320px] w-full border-0 sm:h-[380px]"
           ></iframe>
+          <div class="flex flex-col gap-2 border-t border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <p class="text-sm font-medium text-slate-800">Titik Nol Kilometer Yogyakarta</p>
+            <a
+              href="https://www.openstreetmap.org/?mlat=-7.80140&mlon=110.36476#map=17/-7.80140/110.36476"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center text-sm font-semibold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+            >
+              Buka peta
+            </a>
+          </div>
         </div>
       </div>
     </section>

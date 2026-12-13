@@ -25,89 +25,41 @@ const faqs = [
   title={`Edukasi Kesehatan Gigi & FAQ — ${CLINIC_CONFIG.brandName}`}
   description="Artikel edukasi medis tentang perawatan scaling karang gigi, ortodonti behel, dan bleaching gigi yang ditinjau oleh dokter gigi spesialis."
 >
-  <main class="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Featured Medical Article -->
-    <article class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-      <div class="aspect-[16/7] w-full bg-slate-100 overflow-hidden">
-        <Image
-          src={articleScalingImg}
-          alt="Prosedur Scaling Karang Gigi Modern"
-          loading="eager"
-          decoding="async"
-          class="w-full h-full object-cover"
-        />
+  <main class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <article class="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+      <div class="aspect-[16/7] w-full overflow-hidden bg-slate-100">
+        <Image src={articleScalingImg} alt="Prosedur Scaling Karang Gigi Modern" loading="eager" decoding="async" class="h-full w-full object-cover" />
       </div>
-
       <div class="p-6 sm:p-10 lg:p-12">
-        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-teal-700 mb-4">
-          <span class="bg-teal-50 border border-teal-200/70 px-3 py-1 rounded-full">
-            Edukasi Kesehatan Gigi
-          </span>
+        <div class="mb-4 flex flex-wrap items-center gap-3 text-xs font-semibold text-teal-700">
+          <span class="rounded-full border border-teal-200/70 bg-teal-50 px-3 py-1">Edukasi Kesehatan Gigi</span>
           <span class="text-slate-400">•</span>
-          <span class="text-slate-500 flex items-center gap-1">
-            <Clock class="w-3.5 h-3.5" /> 4 Menit Baca
-          </span>
+          <span class="flex items-center gap-1 text-slate-500"><Clock class="h-3.5 w-3.5" />4 Menit Baca</span>
           <span class="text-slate-400">•</span>
-          <span class="text-teal-700 flex items-center gap-1">
-            <BadgeCheck class="w-3.5 h-3.5" /> Ditinjau drg. Budi Santoso, Sp.KG
-          </span>
+          <span class="flex items-center gap-1"><BadgeCheck class="h-3.5 w-3.5" />Ditinjau drg. Budi Santoso, Sp.KG</span>
         </div>
-
-        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 leading-tight">
-          Apakah Scaling Karang Gigi Itu Sakit? Ini Fakta Medis &amp; Estimasi Biayanya
-        </h1>
-
-        <div class="mt-6 space-y-5 text-slate-600 text-sm sm:text-base leading-relaxed">
-          <p>
-            Banyak pasien menunda pembersihan karang gigi (<em>scaling</em>) selama bertahun-tahun karena khawatir prosedur ini menyakitkan atau merusak lapisan pelindung (email) gigi. Secara medis, anggapan tersebut tidak tepat.
-          </p>
-          <h2 class="font-display font-bold text-xl text-slate-900 pt-2">
-            Bagaimana Teknologi Ultrasonic Scaler Bekerja?
-          </h2>
-          <p>
-            Di <strong>{CLINIC_CONFIG.brandName}</strong>, pembersihan karang gigi menggunakan alat{" "}
-            <em>Ultrasonic Scaler</em> modern yang menghasilkan getaran mikro berfrekuensi tinggi disertai semprotan air steril. Getaran ini hanya memecah endapan karang gigi yang mengeras tanpa mengikis permukaan asli gigi Anda.
-          </p>
-
-          <!-- Inline Conversion Banner -->
-          <div class="my-8 bg-teal-50 border border-teal-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <h1 class="font-display text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl">Apakah Scaling Karang Gigi Itu Sakit? Ini Fakta Medis &amp; Estimasi Biayanya</h1>
+        <div class="mt-6 space-y-5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p>Banyak pasien menunda pembersihan karang gigi (<em>scaling</em>) selama bertahun-tahun karena khawatir prosedur ini menyakitkan atau merusak lapisan pelindung (email) gigi. Secara medis, anggapan tersebut tidak tepat.</p>
+          <h2 class="font-display pt-2 text-xl font-bold text-slate-900">Bagaimana Teknologi Ultrasonic Scaler Bekerja?</h2>
+          <p>Di <strong>{CLINIC_CONFIG.brandName}</strong>, pembersihan karang gigi menggunakan alat <em>Ultrasonic Scaler</em> modern yang menghasilkan getaran mikro berfrekuensi tinggi disertai semprotan air steril. Getaran ini hanya memecah endapan karang gigi yang mengeras tanpa mengikis permukaan asli gigi Anda.</p>
+          <div class="my-8 flex flex-col justify-between gap-4 rounded-2xl border border-teal-200 bg-teal-50 p-6 sm:flex-row sm:items-center">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">
-                Rekomendasi Perawatan Rutin
-              </span>
-              <h3 class="font-display font-bold text-lg text-slate-900 mt-0.5">
-                Scaling Karang Gigi + Poles Stain
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                Estimasi biaya Rp 350.000 • Durasi ± 45 menit • Tanpa antre lama.
-              </p>
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Rekomendasi Perawatan Rutin</span>
+              <h3 class="mt-0.5 font-display text-lg font-bold text-slate-900">Scaling Karang Gigi + Poles Stain</h3>
+              <p class="mt-1 text-xs text-slate-600 sm:text-sm">Estimasi biaya Rp 350.000 • Durasi ± 45 menit • Tanpa antre lama.</p>
             </div>
-            <a
-              href="/?service=scaling#booking-widget-section"
-              class="bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition shrink-0 text-center"
-            >
-              Booking Scaling Sekarang
-            </a>
+            <a href="/?service=scaling#booking-widget-section" class="shrink-0 rounded-xl bg-teal-600 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">Booking Scaling Sekarang</a>
           </div>
-
-          <h2 class="font-display font-bold text-xl text-slate-900 pt-2">
-            Pertanyaan yang Sering Diajukan (FAQ)
-          </h2>
-          <!-- Interactive FAQ Accordion -->
+          <h2 class="font-display pt-2 text-xl font-bold text-slate-900">Pertanyaan yang Sering Diajukan (FAQ)</h2>
           <div class="space-y-3 pt-1">
             {faqs.map((faq) => (
-              <div class="border border-slate-200 rounded-2xl overflow-hidden">
-                <button
-                  type="button"
-                  aria-expanded="false"
-                  class="faq-toggle w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-slate-900 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer"
-                >
+              <div class="overflow-hidden rounded-2xl border border-slate-200">
+                <button type="button" aria-expanded="false" class="faq-toggle flex min-h-11 w-full cursor-pointer items-center justify-between px-5 py-4 text-left font-display text-sm font-bold text-slate-900 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-inset sm:text-base">
                   <span>{faq.question}</span>
-                  <ChevronDown class="faq-chevron w-4 h-4 text-slate-400 transition-transform shrink-0" />
+                  <ChevronDown class="faq-chevron h-4 w-4 shrink-0 text-slate-400 transition-transform" />
                 </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600">
-                  {faq.answer}
-                </div>
+                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600">{faq.answer}</div>
               </div>
             ))}
           </div>
@@ -115,48 +67,15 @@ const faqs = [
       </div>
     </article>
 
-    <!-- 2 Secondary Article Cards -->
-    <div class="mt-10 grid sm:grid-cols-2 gap-6">
-      <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition">
-        <div class="aspect-[16/9] bg-slate-100 overflow-hidden">
-          <Image
-            src={articleBehelImg}
-            alt="Perawatan Behel"
-            loading="lazy"
-            decoding="async"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <div class="p-6">
-          <span class="text-xs font-semibold text-teal-700">Ortodonti • 3 Menit Baca</span>
-          <h3 class="font-display font-bold text-lg text-slate-900 mt-1.5">
-            Panduan Memilih Behel Metal vs Self-Ligating untuk Dewasa
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2">
-            Perbandingan durasi perawatan, kenyamanan kontrol bulanan, dan rincian biaya cicilan.
-          </p>
-        </div>
-      </div>
-      <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition">
-        <div class="aspect-[16/9] bg-slate-100 overflow-hidden">
-          <Image
-            src={clinicTreatmentImg}
-            alt="Bleaching Gigi"
-            loading="lazy"
-            decoding="async"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <div class="p-6">
-          <span class="text-xs font-semibold text-teal-700">Estetika • 3 Menit Baca</span>
-          <h3 class="font-display font-bold text-lg text-slate-900 mt-1.5">
-            Tips Menjaga Hasil Bleaching Gigi Tetap Cerah Hingga 1 Tahun
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2">
-            Pantangan 48 jam pertama pasca pemutihan gigi serta perawatan harian yang disarankan dokter.
-          </p>
-        </div>
-      </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      <article class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:shadow-md">
+        <div class="aspect-[16/9] overflow-hidden bg-slate-100"><Image src={articleBehelImg} alt="Perawatan Behel" loading="lazy" decoding="async" class="h-full w-full object-cover" /></div>
+        <div class="p-6"><span class="text-xs font-semibold text-teal-700">Ortodonti • 3 Menit Baca</span><h3 class="mt-1.5 font-display text-lg font-bold text-slate-900">Panduan Memilih Behel Metal vs Self-Ligating untuk Dewasa</h3><p class="mt-2 text-xs text-slate-600 sm:text-sm">Perbandingan durasi perawatan, kenyamanan kontrol bulanan, dan rincian biaya cicilan.</p></div>
+      </article>
+      <article class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:shadow-md">
+        <div class="aspect-[16/9] overflow-hidden bg-slate-100"><Image src={clinicTreatmentImg} alt="Bleaching Gigi" loading="lazy" decoding="async" class="h-full w-full object-cover" /></div>
+        <div class="p-6"><span class="text-xs font-semibold text-teal-700">Estetika • 3 Menit Baca</span><h3 class="mt-1.5 font-display text-lg font-bold text-slate-900">Tips Menjaga Hasil Bleaching Gigi Tetap Cerah Hingga 1 Tahun</h3><p class="mt-2 text-xs text-slate-600 sm:text-sm">Pantangan 48 jam pertama pasca pemutihan gigi serta perawatan harian yang disarankan dokter.</p></div>
+      </article>
     </div>
   </main>
 </BaseLayout>

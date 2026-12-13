@@ -13,117 +13,87 @@ import heroDoctorImg from "../assets/images/dr-clara.jpg";
 import { CLINIC_CONFIG } from "../data/clinicConfig";
 ---
 
-<section class="hero-mesh pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-slate-200/70 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Column -->
-      <div class="lg:col-span-7 space-y-6">
-        <!-- Dynamic Live Operational Status Pill -->
-        <div class="inline-flex items-center gap-2.5 bg-white border border-teal-200/80 shadow-sm px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-700">
+<section class="hero-mesh overflow-hidden border-b border-slate-200/70 py-10 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="space-y-6 lg:col-span-7">
+        <div class="inline-flex items-center gap-2.5 rounded-full border border-teal-200/80 bg-white px-4 py-2 text-xs font-medium text-slate-700 shadow-sm sm:text-sm">
           <span class="relative flex h-2.5 w-2.5 shrink-0">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-500"></span>
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal-500"></span>
           </span>
           <span id="liveStatusText">Klinik Buka • Praktik Pagi 09.00–14.00 • Estimasi Antre ~15 Menit</span>
         </div>
 
-        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-slate-900 leading-[1.12]">
+        <h1 class="font-display text-3xl font-extrabold leading-[1.12] text-slate-900 sm:text-5xl lg:text-[52px]">
           Perawatan Gigi Nyaman <span class="text-teal-700">Tanpa Antre Lama.</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+        <p class="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
           Pilih layanan, lihat estimasi biaya transparan sejak awal, dan amankan slot jadwal dokter gigi spesialis dalam 30 detik—langsung terkonfirmasi via WhatsApp.
         </p>
 
-        <!-- Primary & Secondary CTAs -->
-        <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
-          <a
-            href="#booking-widget-section"
-            class="inline-flex items-center justify-center gap-2.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-base px-7 py-4 rounded-2xl shadow-lg shadow-teal-700/20 transition"
-          >
-            <Calculator class="w-5 h-5" />
+        <div class="flex flex-col gap-3.5 pt-1 sm:flex-row">
+          <a href="#booking-widget-section" class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl bg-teal-600 px-7 py-4 text-base font-semibold text-white shadow-lg shadow-teal-700/20 transition hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
+            <Calculator class="h-5 w-5" />
             <span>Booking &amp; Cek Biaya</span>
           </a>
-          <a
-            href="/dokter"
-            class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-base px-7 py-4 rounded-2xl transition"
-          >
-            <CalendarClock class="w-5 h-5 text-teal-700" />
+          <a href="/dokter" class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl border border-slate-300 bg-white px-7 py-4 text-base font-semibold text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
+            <CalendarClock class="h-5 w-5 text-teal-700" />
             <span>Lihat Jadwal Dokter</span>
           </a>
         </div>
 
-        <!-- 3-Stat Trust Strip -->
-        <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-slate-200/80 max-w-xl">
-          <div class="flex items-start gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 shrink-0">
-              <Star class="w-4 h-4 fill-teal-600 text-teal-600" />
+        <div class="grid max-w-xl grid-cols-3 gap-2 border-t border-slate-200/80 pt-6 sm:gap-8">
+          <div class="flex min-w-0 items-center gap-1.5 sm:items-start sm:gap-2.5">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-100 bg-teal-50 text-teal-700 sm:h-9 sm:w-9 sm:rounded-xl">
+              <Star class="h-4 w-4 fill-teal-600 text-teal-600" />
             </div>
-            <div>
-              <p class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">
-                {CLINIC_CONFIG.rating.score}
-              </p>
-              <p class="text-xs text-slate-500 mt-0.5">Google Maps</p>
+            <div class="min-w-0">
+              <p class="whitespace-nowrap font-display text-[11px] font-bold leading-tight text-slate-900 sm:text-base">{CLINIC_CONFIG.rating.score}</p>
+              <p class="mt-0.5 text-[10px] leading-tight text-slate-500 sm:text-xs">Google Maps</p>
             </div>
           </div>
-          <div class="flex items-start gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 shrink-0">
-              <Stethoscope class="w-4 h-4" />
+          <div class="flex min-w-0 items-center gap-1.5 sm:items-start sm:gap-2.5">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-100 bg-teal-50 text-teal-700 sm:h-9 sm:w-9 sm:rounded-xl">
+              <Stethoscope class="h-4 w-4" />
             </div>
-            <div>
-              <p class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">4 Dokter</p>
-              <p class="text-xs text-slate-500 mt-0.5">Spesialis &amp; Umum</p>
+            <div class="min-w-0">
+              <p class="whitespace-nowrap font-display text-[11px] font-bold leading-tight text-slate-900 sm:text-base">4 Dokter</p>
+              <p class="mt-0.5 text-[10px] leading-tight text-slate-500 sm:text-xs">Spesialis &amp; Umum</p>
             </div>
           </div>
-          <div class="flex items-start gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 shrink-0">
-              <ShieldCheck class="w-4 h-4" />
+          <div class="flex min-w-0 items-center gap-1.5 sm:items-start sm:gap-2.5">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-100 bg-teal-50 text-teal-700 sm:h-9 sm:w-9 sm:rounded-xl">
+              <ShieldCheck class="h-4 w-4" />
             </div>
-            <div>
-              <p class="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">Autoclave</p>
-              <p class="text-xs text-slate-500 mt-0.5">Steril Class-B</p>
+            <div class="min-w-0">
+              <p class="whitespace-nowrap font-display text-[11px] font-bold leading-tight text-slate-900 sm:text-base">Autoclave</p>
+              <p class="mt-0.5 text-[10px] leading-tight text-slate-500 sm:text-xs">Steril Class-B</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Photorealistic Doctor Portrait + Floating Frosted-Glass Trust Cards -->
-      <div class="lg:col-span-5 relative">
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-teal-100 to-slate-200 aspect-[4/4.6] shadow-2xl shadow-slate-900/10 border border-white">
-          <Image
-            src={heroDoctorImg}
-            alt={`Dokter Gigi ${CLINIC_CONFIG.brandName}`}
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="w-full h-full object-cover object-top"
-          />
+      <div class="relative lg:col-span-5">
+        <div class="relative aspect-[4/4.6] overflow-hidden rounded-3xl border border-white bg-gradient-to-br from-teal-100 to-slate-200 shadow-2xl shadow-slate-900/10">
+          <Image src={heroDoctorImg} alt={`Dokter Gigi ${CLINIC_CONFIG.brandName}`} loading="eager" fetchpriority="high" decoding="async" class="h-full w-full object-cover object-top" />
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent"></div>
         </div>
 
-        <!-- Floating Glass Card 1: Verified Google Maps Rating -->
-        <div class="absolute -left-3 sm:-left-6 top-6 sm:top-10 bg-white/90 backdrop-blur-md border border-white/80 shadow-xl shadow-slate-900/10 rounded-2xl p-3.5 flex items-center gap-3 max-w-[220px]">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-amber-500 shrink-0">
-            <Award class="w-5 h-5" />
-          </div>
+        <div class="absolute -left-3 top-6 flex max-w-[220px] items-center gap-3 rounded-2xl border border-white/80 bg-white/90 p-3.5 shadow-xl shadow-slate-900/10 backdrop-blur-md sm:-left-6 sm:top-10">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-200/70 bg-amber-50 text-amber-500"><Award class="h-5 w-5" /></div>
           <div>
-            <p class="font-display font-bold text-slate-900 text-sm leading-tight">
-              {CLINIC_CONFIG.rating.countLabel}
-            </p>
-            <p class="text-[11px] text-slate-500 mt-0.5">Rating 4.9 Google Maps</p>
+            <p class="font-display text-sm font-bold leading-tight text-slate-900">{CLINIC_CONFIG.rating.countLabel}</p>
+            <p class="mt-0.5 text-[11px] text-slate-500">Rating 4.9 Google Maps</p>
           </div>
         </div>
 
-        <!-- Floating Glass Card 2: Verified SIP & Live Queue -->
-        <div class="absolute -right-2 sm:-right-5 bottom-5 sm:bottom-8 bg-white/92 backdrop-blur-md border border-white/80 shadow-xl shadow-slate-900/10 rounded-2xl p-3.5 flex items-center gap-3 max-w-[250px]">
-          <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
-            <BadgeCheck class="w-5 h-5" />
-          </div>
+        <div class="absolute -right-2 bottom-5 flex max-w-[250px] items-center gap-3 rounded-2xl border border-white/80 bg-white/90 p-3.5 shadow-xl shadow-slate-900/10 backdrop-blur-md sm:-right-5 sm:bottom-8">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white"><BadgeCheck class="h-5 w-5" /></div>
           <div>
-            <p class="font-display font-bold text-slate-900 text-xs sm:text-sm leading-tight">
-              Dokter Berizin Resmi SIP
-            </p>
-            <p class="text-[11px] text-teal-700 font-medium mt-0.5">Estimasi antre saat ini ~15 mnt</p>
+            <p class="font-display text-xs font-bold leading-tight text-slate-900 sm:text-sm">Dokter Berizin Resmi SIP</p>
+            <p class="mt-0.5 text-[11px] font-medium text-teal-700">Estimasi antre saat ini ~15 mnt</p>
           </div>
         </div>
       </div>
