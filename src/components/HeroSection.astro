@@ -17,12 +17,17 @@ import { CLINIC_CONFIG } from "../data/clinicConfig";
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="space-y-6 lg:col-span-7">
-        <div class="inline-flex items-center gap-2.5 rounded-full border border-teal-200/80 bg-white px-4 py-2 text-xs font-medium text-slate-700 shadow-sm sm:text-sm">
-          <span class="relative flex h-2.5 w-2.5 shrink-0">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75"></span>
-            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal-500"></span>
+        <div id="liveStatusBadge" class="inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-2xl border border-teal-200/80 bg-white/95 p-1.5 pr-3.5 text-xs shadow-sm sm:rounded-full sm:pr-4 sm:text-sm">
+          <span id="liveStatusPill" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-teal-50 px-2.5 py-1 font-semibold text-teal-800 sm:rounded-full">
+            <span class="relative flex h-2 w-2 shrink-0">
+              <span id="liveStatusPing" class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75"></span>
+              <span id="liveStatusDot" class="relative inline-flex h-2 w-2 rounded-full bg-teal-500"></span>
+            </span>
+            <span id="liveStatusState">Klinik Buka</span>
           </span>
-          <span id="liveStatusText">Klinik Buka • Praktik Pagi 09.00–14.00 • Estimasi Antre ~15 Menit</span>
+          <span id="liveStatusDetail" class="min-w-0 font-medium leading-snug text-slate-600">
+            Praktik 09.00–14.00 · Antre ~15 mnt
+          </span>
         </div>
 
         <h1 class="font-display text-3xl font-extrabold leading-[1.12] text-slate-900 sm:text-5xl lg:text-[52px]">
@@ -103,15 +108,45 @@ import { CLINIC_CONFIG } from "../data/clinicConfig";
 
 <script>
   function updateLiveStatus() {
-    const hour = new Date().getHours();
-    const el = document.getElementById("liveStatusText");
-    if (!el) return;
-    if (hour >= 9 && hour < 14) {
-      el.textContent = "Klinik Buka • Praktik Pagi 09.00–14.00 • Estimasi Antre ~15 Menit";
-    } else if (hour >= 14 && hour < 21) {
-      el.textContent = "Klinik Buka • Praktik Sore/Malam 14.00–21.00 • Slot Tersedia";
+    const now = new Date();
+    const day = now.getDay();
+    const hour = now.getHours();
+    const badge = document.getElementById("liveStatusBadge");
+    const pill = document.getElementById("liveStatusPill");
+    const ping = document.getElementById("liveStatusPing");
+    const dot = document.getElementById("liveStatusDot");
+    const stateEl = document.getElementById("liveStatusState");
+    const detailEl = document.getElementById("liveStatusDetail");
+    if (!badge || !pill || !ping || !dot || !stateEl || !detailEl) return;
+
+    const isSunday = day === 0;
+    const isOpenSunday = isSunday && hour >= 10 && hour < 16;
+    const isOpenMorning = !isSunday && hour >= 9 && hour < 14;
+    const isOpenEvening = !isSunday && hour >= 14 && hour < 21;
+    const isOpen = isOpenSunday || isOpenMorning || isOpenEvening;
+
+    badge.classList.toggle("border-teal-200/80", isOpen);
+    badge.classList.toggle("border-slate-200", !isOpen);
+    pill.classList.toggle("bg-teal-50", isOpen);
+    pill.classList.toggle("text-teal-800", isOpen);
+    pill.classList.toggle("bg-slate-100", !isOpen);
+    pill.classList.toggle("text-slate-700", !isOpen);
+    ping.classList.toggle("hidden", !isOpen);
+    dot.classList.toggle("bg-teal-500", isOpen);
+    dot.classList.toggle("bg-amber-500", !isOpen);
+
+    if (isOpenSunday) {
+      stateEl.textContent = "Klinik Buka";
+      detailEl.textContent = "Praktik Minggu 10.00–16.00 · Slot Tersedia";
+    } else if (isOpenMorning) {
+      stateEl.textContent = "Klinik Buka";
+      detailEl.textContent = "Praktik 09.00–14.00 · Antre ~15 mnt";
+    } else if (isOpenEvening) {
+      stateEl.textContent = "Klinik Buka";
+      detailEl.textContent = "Praktik 14.00–21.00 · Slot Tersedia";
     } else {
-      el.textContent = "Klinik Tutup • Pendaftaran Online & Estimasi Biaya Buka 24 Jam";
+      stateEl.textContent = "Klinik Tutup";
+      detailEl.textContent = "Booking Online 24 Jam";
     }
   }
   updateLiveStatus();

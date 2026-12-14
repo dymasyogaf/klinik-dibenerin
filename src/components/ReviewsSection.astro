@@ -27,6 +27,30 @@ const reviews = [
     quote: "Awalnya takut operasi gigi bungsu, tapi drg. Clara sangat tenang dan prosedurnya minim rasa sakit. Parkir luas dan admin WhatsApp sangat responsif mengingatkan jadwal kontrol.",
     treatment: "Bedah Gigi Bungsu",
   },
+  {
+    initials: "RK",
+    avatarBg: "bg-slate-800",
+    name: "Rina Kusuma",
+    timeAgo: "1 minggu lalu",
+    quote: "Pertama kali coba bleaching gigi bersama drg. Dimas, hasilnya langsung terlihat cerah alami tanpa rasa ngilu berlebih. Penjelasan perawatannya juga sangat komunikatif.",
+    treatment: "Bleaching Gigi",
+  },
+  {
+    initials: "BP",
+    avatarBg: "bg-teal-700",
+    name: "Bagus Prasetyo",
+    timeAgo: "5 hari lalu",
+    quote: "Scaling karang gigi dengan alat ultrasonik di sini benar-benar nyaman dan tidak ngilu. Kondisi gigi juga diperlihatkan lewat kamera intraoral sebelum dan sesudah tindakan.",
+    treatment: "Scaling Karang Gigi",
+  },
+  {
+    initials: "SR",
+    avatarBg: "bg-teal-600",
+    name: "Siti Rahayu",
+    timeAgo: "2 bulan lalu",
+    quote: "Konsultasi gigi keluarga jadi jauh lebih tenang. Ruang tunggunya nyaman, jadwal dokter di website akurat, dan rincian biaya langsung diinformasikan sejak awal.",
+    treatment: "Konsultasi & Cek Gigi",
+  },
 ];
 ---
 
@@ -51,10 +75,10 @@ const reviews = [
           <span>Baca Semua Ulasan di Maps</span>
           <ExternalLink class="h-4 w-4" />
         </a>
-        <button id="reviewsPrev" type="button" aria-label="Ulasan sebelumnya" aria-controls="reviewsTrack" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-teal-300 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
+        <button id="reviewsPrev" type="button" aria-label="Ulasan sebelumnya" aria-controls="reviewsTrack" class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-teal-300 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
           <ChevronLeft class="h-5 w-5" />
         </button>
-        <button id="reviewsNext" type="button" aria-label="Ulasan berikutnya" aria-controls="reviewsTrack" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-teal-300 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
+        <button id="reviewsNext" type="button" aria-label="Ulasan berikutnya" aria-controls="reviewsTrack" class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-teal-300 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
           <ChevronRight class="h-5 w-5" />
         </button>
       </div>
@@ -96,19 +120,72 @@ const reviews = [
   const next = document.getElementById("reviewsNext");
 
   if (track && previous instanceof HTMLButtonElement && next instanceof HTMLButtonElement) {
+    const slides = Array.from(track.querySelectorAll<HTMLElement>(".review-slide"));
+    let activeTargetLeft: number | null = null;
+    let resetTargetTimer: number | undefined;
+
+    const getSnapPositions = () => {
+      const max = Math.max(0, Math.round(track.scrollWidth - track.clientWidth));
+      if (max <= 1 || slides.length === 0) return [0];
+
+      const trackLeft = track.getBoundingClientRect().left;
+      const positions: number[] = [];
+
+      for (const slide of slides) {
+        const slideLeft = Math.round(slide.getBoundingClientRect().left - trackLeft + track.scrollLeft);
+        const clamped = Math.max(0, Math.min(slideLeft, max));
+        if (positions.length === 0 || clamped - positions[positions.length - 1] > 2) {
+          positions.push(clamped);
+        }
+      }
+
+      if (max - positions[positions.length - 1] > 2) {
+        positions.push(max);
+      }
+
+      return positions;
+    };
+
+    const getCurrentIndex = (positions: number[]) => {
+      const referenceLeft = activeTargetLeft ?? track.scrollLeft;
+      let closestIndex = 0;
+      let smallestDistance = Number.POSITIVE_INFINITY;
+
+      positions.forEach((pos, index) => {
+        const distance = Math.abs(pos - referenceLeft);
+        if (distance < smallestDistance) {
+          smallestDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      return closestIndex;
+    };
+
     const move = (direction: -1 | 1) => {
-      const slide = track.querySelector<HTMLElement>(".review-slide");
-      if (!slide) return;
-      const gap = Number.parseFloat(getComputedStyle(track).gap) || 0;
-      const step = slide.getBoundingClientRect().width + gap;
-      const max = track.scrollWidth - track.clientWidth;
-      const atStart = track.scrollLeft <= 1;
-      const atEnd = track.scrollLeft >= max - 1;
-      const target = direction > 0
-        ? (atEnd ? 0 : Math.min(track.scrollLeft + step, max))
-        : (atStart ? max : Math.max(track.scrollLeft - step, 0));
+      const positions = getSnapPositions();
+      if (positions.length <= 1) return;
+
+      const currentIndex = getCurrentIndex(positions);
+      const nextIndex = (currentIndex + direction + positions.length) % positions.length;
+      const target = positions[nextIndex];
+
+      activeTargetLeft = target;
+      window.clearTimeout(resetTargetTimer);
+      resetTargetTimer = window.setTimeout(() => {
+        activeTargetLeft = null;
+      }, 450);
+
       track.scrollTo({ left: target, behavior: "smooth" });
     };
+
+    track.addEventListener("pointerdown", () => {
+      activeTargetLeft = null;
+    });
+    track.addEventListener("scrollend", () => {
+      activeTargetLeft = null;
+      window.clearTimeout(resetTargetTimer);
+    });
 
     previous.addEventListener("click", () => move(-1));
     next.addEventListener("click", () => move(1));

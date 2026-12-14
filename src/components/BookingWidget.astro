@@ -411,27 +411,47 @@ const bookingConfig = {
     const inputTanggal = document.getElementById("inputTanggal") as HTMLInputElement | null;
     const inputCatatan = document.getElementById("inputCatatan") as HTMLInputElement | null;
 
-    // Init date input to tomorrow
+    const formatLocalDateInput = (date: Date) => {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    };
+
+    // Init date input to tomorrow in user's local timezone
     if (inputTanggal) {
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      inputTanggal.value = tomorrow.toISOString().split("T")[0];
-      inputTanggal.min = new Date().toISOString().split("T")[0];
+      const today = new Date();
+      const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+      inputTanggal.value = formatLocalDateInput(tomorrow);
+      inputTanggal.min = formatLocalDateInput(today);
+    }
+
+    function setSelectableCardState(btn: HTMLButtonElement, checkSelector: string, active: boolean) {
+      btn.setAttribute("aria-pressed", String(active));
+      btn.classList.toggle("border-teal-600", active);
+      btn.classList.toggle("bg-teal-50/70", active);
+      btn.classList.toggle("ring-1", active);
+      btn.classList.toggle("ring-teal-600/20", active);
+      btn.classList.toggle("border-slate-200", !active);
+      btn.classList.toggle("bg-white", !active);
+      btn.classList.toggle("hover:border-teal-300", !active);
+
+      const check = btn.querySelector<HTMLElement>(checkSelector);
+      if (check) {
+        check.classList.toggle("border-teal-600", active);
+        check.classList.toggle("bg-teal-600", active);
+        check.classList.toggle("text-white", active);
+        check.classList.toggle("border-slate-300", !active);
+        check.classList.toggle("bg-white", !active);
+        check.classList.toggle("text-transparent", !active);
+      }
     }
 
     function syncServiceButtons() {
       document.querySelectorAll<HTMLButtonElement>("[data-service-btn]").forEach((btn) => {
         const id = btn.dataset.serviceBtn || "";
         const active = state.selectedServices.includes(id);
-        btn.setAttribute("aria-pressed", String(active));
-
-        btn.classList.toggle("border-teal-600", active);
-        btn.classList.toggle("bg-teal-50/70", active);
-        btn.classList.toggle("ring-1", active);
-        btn.classList.toggle("ring-teal-600/20", active);
-        btn.classList.toggle("border-slate-200", !active);
-        btn.classList.toggle("bg-white", !active);
-        btn.classList.toggle("hover:border-teal-300", !active);
+        setSelectableCardState(btn, "[data-service-check]", active);
 
         const iconBox = btn.querySelector("[data-service-icon-box]");
         if (iconBox) {
@@ -440,16 +460,6 @@ const bookingConfig = {
           iconBox.classList.toggle("bg-slate-100", !active);
           iconBox.classList.toggle("text-slate-600", !active);
         }
-
-        const check = btn.querySelector<HTMLElement>("[data-service-check]");
-        if (check) {
-          check.classList.toggle("border-teal-600", active);
-          check.classList.toggle("bg-teal-600", active);
-          check.classList.toggle("text-white", active);
-          check.classList.toggle("border-slate-300", !active);
-          check.classList.toggle("bg-white", !active);
-          check.classList.toggle("text-transparent", !active);
-        }
       });
     }
 
@@ -457,25 +467,7 @@ const bookingConfig = {
       document.querySelectorAll<HTMLButtonElement>("[data-doctor-btn]").forEach((btn) => {
         const id = btn.dataset.doctorBtn || "";
         const active = state.selectedDoctorId === id;
-        btn.setAttribute("aria-pressed", String(active));
-
-        btn.classList.toggle("border-teal-600", active);
-        btn.classList.toggle("bg-teal-50/70", active);
-        btn.classList.toggle("ring-1", active);
-        btn.classList.toggle("ring-teal-600/20", active);
-        btn.classList.toggle("border-slate-200", !active);
-        btn.classList.toggle("bg-white", !active);
-        btn.classList.toggle("hover:border-teal-300", !active);
-
-        const check = btn.querySelector<HTMLElement>("[data-doctor-check]");
-        if (check) {
-          check.classList.toggle("border-teal-600", active);
-          check.classList.toggle("bg-teal-600", active);
-          check.classList.toggle("text-white", active);
-          check.classList.toggle("border-slate-300", !active);
-          check.classList.toggle("bg-white", !active);
-          check.classList.toggle("text-transparent", !active);
-        }
+        setSelectableCardState(btn, "[data-doctor-check]", active);
       });
     }
 
@@ -520,7 +512,7 @@ const bookingConfig = {
       const catatan = inputCatatan?.value.trim() || "-";
       const tglVal = inputTanggal?.value;
       const tglText = tglVal
-        ? new Date(tglVal).toLocaleDateString("id-ID", {
+        ? new Date(`${tglVal}T00:00:00`).toLocaleDateString("id-ID", {
             weekday: "long",
             day: "numeric",
             month: "long",

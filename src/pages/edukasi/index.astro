@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import FaqAccordion from "../../components/FaqAccordion.astro";
+import { ARTICLES, type ArticleCategory } from "../../data/articles";
+import { CLINIC_CONFIG } from "../../data/clinicConfig";
+
+const categories: ArticleCategory[] = ["Pencegahan", "Ortodonti", "Estetika"];
+const highlightFaqs = ARTICLES.map((article) => ({
+  question: article.faqs[0].question,
+  answer: article.faqs[0].answer,
+  linkHref: `/edukasi/${article.slug}`,
+  linkLabel: `Baca panduan lengkap (${article.category})`,
+}));
+---
+
+<BaseLayout
+  title={`Edukasi Kesehatan Gigi & FAQ — ${CLINIC_CONFIG.brandName}`}
+  description="Kumpulan artikel edukasi medis tentang scaling karang gigi, pemilihan behel dewasa, dan perawatan pasca bleaching gigi yang ditinjau oleh tim dokter kami."
+>
+  <main class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="mb-10 max-w-3xl">
+      <span class="text-xs font-bold uppercase tracking-wider text-teal-700">
+        Edukasi Kesehatan Gigi
+      </span>
+      <h1 class="mt-1.5 font-display text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
+        Panduan Perawatan Gigi dari Dokter Kami
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+        Baca penjelasan medis yang ringkas dan mudah dipahami sebelum menentukan jadwal perawatan bersama dokter spesialis kami.
+      </p>
+    </div>
+
+    <div id="articleFilterTabs" class="mb-8 flex flex-wrap gap-2">
+      <button
+        type="button"
+        data-article-filter="all"
+        aria-pressed="true"
+        class="article-tab min-h-11 cursor-pointer rounded-xl bg-teal-600 px-4 py-2.5 text-xs font-semibold text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 sm:text-sm"
+      >
+        Semua Artikel ({ARTICLES.length})
+      </button>
+      {categories.map((category) => (
+        <button
+          type="button"
+          data-article-filter={category}
+          aria-pressed="false"
+          class="article-tab min-h-11 cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-600 transition hover:border-teal-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 sm:text-sm"
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {ARTICLES.map((article, index) => (
+        <ArticleCard article={article} eager={index === 0} />
+      ))}
+    </div>
+
+    <section class="mt-14 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+      <div class="mb-6 max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">
+          Tanya Jawab Singkat
+        </span>
+        <h2 class="mt-1 font-display text-xl font-extrabold text-slate-900 sm:text-2xl">
+          Pertanyaan yang Sering Diajukan Pasien
+        </h2>
+      </div>
+
+      <FaqAccordion items={highlightFaqs} />
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".article-tab");
+  const cards = document.querySelectorAll<HTMLElement>(".article-card");
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.articleFilter || "all";
+
+      tabs.forEach((tab) => {
+        const isCurrent = tab === btn;
+        tab.setAttribute("aria-pressed", String(isCurrent));
+        tab.classList.toggle("bg-teal-600", isCurrent);
+        tab.classList.toggle("text-white", isCurrent);
+        tab.classList.toggle("font-semibold", isCurrent);
+
+        tab.classList.toggle("bg-white", !isCurrent);
+        tab.classList.toggle("border", !isCurrent);
+        tab.classList.toggle("border-slate-200", !isCurrent);
+        tab.classList.toggle("text-slate-600", !isCurrent);
+        tab.classList.toggle("font-medium", !isCurrent);
+      });
+
+      cards.forEach((card) => {
+        const category = card.dataset.articleCategory || "";
+        const shouldShow = selected === "all" || category === selected;
+        card.classList.toggle("hidden", !shouldShow);
+      });
+    });
+  });
+</script>

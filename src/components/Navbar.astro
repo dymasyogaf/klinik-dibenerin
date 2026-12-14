@@ -1,6 +1,7 @@
 ---
 import { CalendarCheck, ChevronRight, Menu, X } from "lucide-astro";
 import { CLINIC_CONFIG } from "../data/clinicConfig";
+import ClinicLogo from "./ClinicLogo.astro";
 
 interface Props {
   currentPath?: string;
@@ -28,32 +29,11 @@ const navLinks = [
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
     <!-- Bespoke geometric SVG logo -->
     <a href="/" class="flex items-center gap-3 text-left focus:outline-none group">
-      <svg
+      <ClinicLogo
+        variant="gradient"
+        idSuffix="nav"
         class="w-10 h-10 shrink-0 shadow-sm rounded-xl transition-transform duration-200 group-hover:scale-[1.03]"
-        viewBox="0 0 44 44"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-label={`Logo ${CLINIC_CONFIG.brandName}`}
-      >
-        <rect width="44" height="44" rx="12" fill="url(#sentosaNavLogoGrad)" />
-        <path
-          d="M14.5 14.2C14.5 11.8 16.6 10.2 19.1 10.6C20.6 10.8 21.4 11.4 22 11.4C22.6 11.4 23.4 10.8 24.9 10.6C27.4 10.2 29.5 11.8 29.5 14.2C29.5 19.2 27.6 25.1 26.2 31.2C25.8 32.8 24.4 33.6 23.4 32.5C22.7 31.7 22.5 29.4 22 29.4C21.5 29.4 21.3 31.7 20.6 32.5C19.6 33.6 18.2 32.8 17.8 31.2C16.4 25.1 14.5 19.2 14.5 14.2Z"
-          fill="white"
-          fill-opacity="0.96"
-        />
-        <path
-          d="M22 15.8V22.2M18.8 19H25.2"
-          stroke="#0F766E"
-          stroke-width="2.1"
-          stroke-linecap="round"
-        />
-        <defs>
-          <linearGradient id="sentosaNavLogoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#0D9488" />
-            <stop offset="1" stop-color="#0F766E" />
-          </linearGradient>
-        </defs>
-      </svg>
+      />
       <div class="leading-none">
         <span class="block font-display font-extrabold text-[17px] text-slate-900 tracking-tight">
           {CLINIC_CONFIG.brandShortName}
@@ -67,7 +47,10 @@ const navLinks = [
     <!-- Desktop Navigation Links -->
     <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
       {navLinks.map((item) => {
-        const isActive = activePath === item.href;
+        const isActive =
+          item.href === "/"
+            ? activePath === "/"
+            : activePath === item.href || activePath.startsWith(`${item.href}/`);
         return (
           <a
             href={item.href}
@@ -106,10 +89,13 @@ const navLinks = [
   <!-- Mobile Drawer Menu -->
   <div
     id="mobileDrawer"
-    class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-xl"
+    class="hidden lg:hidden absolute inset-x-0 top-full bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-xl shadow-slate-900/10"
   >
     {navLinks.map((item) => {
-      const isActive = activePath === item.href;
+      const isActive =
+        item.href === "/"
+          ? activePath === "/"
+          : activePath === item.href || activePath.startsWith(`${item.href}/`);
       return (
         <a
           href={item.href}
@@ -130,17 +116,36 @@ const navLinks = [
 </header>
 
 <script>
+  const header = document.querySelector("header");
   const toggleBtn = document.getElementById("mobileMenuToggleBtn");
   const drawer = document.getElementById("mobileDrawer");
   const iconOpen = document.getElementById("iconMenuOpen");
   const iconClose = document.getElementById("iconMenuClose");
 
+  const setMenuOpen = (open: boolean) => {
+    if (!drawer || !toggleBtn) return;
+    drawer.classList.toggle("hidden", !open);
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+    toggleBtn.setAttribute("aria-expanded", String(open));
+  };
+
   toggleBtn?.addEventListener("click", () => {
     if (!drawer) return;
-    const isHidden = drawer.classList.contains("hidden");
-    drawer.classList.toggle("hidden");
-    iconOpen?.classList.toggle("hidden", isHidden);
-    iconClose?.classList.toggle("hidden", !isHidden);
-    toggleBtn.setAttribute("aria-expanded", String(isHidden));
+    setMenuOpen(drawer.classList.contains("hidden"));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!drawer || drawer.classList.contains("hidden")) return;
+    if (header && event.target instanceof Node && !header.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer && !drawer.classList.contains("hidden")) {
+      setMenuOpen(false);
+      toggleBtn?.focus();
+    }
   });
 </script>
